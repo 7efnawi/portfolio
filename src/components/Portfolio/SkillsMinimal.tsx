@@ -59,10 +59,19 @@ const SkillsMinimal = () => {
                   key={`hard-${index}`}
                   className="skill-card-glass flex flex-col items-center justify-center gap-3 w-24 h-24 md:w-32 md:h-32 group cursor-pointer"
                 >
-                  <div className="w-12 h-12 relative flex items-center justify-center">
-                    <img 
-                      src={skill.iconUrl} 
-                      alt={skill.name} 
+                  <div
+                    className={`w-12 h-12 relative flex items-center justify-center ${
+                      skill.name.toLowerCase() === "dbt"
+                        ? "bg-white/90 rounded-lg p-1.5"
+                        : ""
+                    }`}
+                  >
+                    <img
+                      src={skill.iconUrl}
+                      alt={skill.name}
+                      onError={(e) => {
+                        e.currentTarget.style.display = "none";
+                      }}
                       className="w-full h-full object-contain drop-shadow-md group-hover:scale-110 transition-transform duration-300"
                     />
                   </div>

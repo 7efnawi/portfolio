@@ -7,11 +7,11 @@ import { animate, utils } from "animejs";
 
 // ── Typewriter Hook ───────────────────────────────────────────
 const TYPEWRITER_STRINGS = [
+  "PySpark & Delta Lake",
+  "dbt & Data Modeling",
+  "Azure Synapse & Airflow",
   "ETL & ELT Pipelines",
   "Python & SQL Workflows",
-  "Data Modeling & Architecture",
-  "Azure Cloud Concepts",
-  "Database Optimization",
 ];
 
 const useTypewriter = (strings: string[], typingSpeed = 80, deletingSpeed = 40, pauseMs = 2000) => {
@@ -67,10 +67,6 @@ const WhatsappIcon = ({ className }: { className?: string }) => (
     <path d="M9 10a0.5 .5 0 0 0 1 0v-1a0.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a0.5 .5 0 0 0 0 -1h-1a0.5 .5 0 0 0 0 1" />
   </svg>
 );
-
-// ── Hero description ──────────────────────────────────────────
-const HERO_DESCRIPTION =
-  "Turning chaotic data into reliable, high-speed pipelines that power critical business decisions. I engineer scalable ETL/ELT workflows and optimize databases using Python, SQL, and Azure—ensuring your data is always clean, automated, and production-ready.";
 
 const HeroMinimal = () => {
   const dataNodesRef = useRef<HTMLDivElement>(null);
@@ -128,7 +124,7 @@ const HeroMinimal = () => {
         {/* Background Image */}
         <div
           className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url('/profile_pic.webp')` }}
+          style={{ backgroundImage: `url('${portfolioData.hero.image}')` }}
         />
 
         {/* Gradient Overlay */}
@@ -178,7 +174,7 @@ const HeroMinimal = () => {
               asChild
             >
               <a
-                href="/Yousef%20Mahmoud%20Hefnawi.pdf"
+                href="/resume/Yousef-Mahmoud-Hefnawi-Data-Engineer.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2"
@@ -259,7 +255,7 @@ const HeroMinimal = () => {
                 />
                 
                 <motion.img
-                  src="/profile_pic.webp"
+                  src={portfolioData.hero.image}
                   alt="Yousef Mahmoud"
                   width={400}
                   height={400}
@@ -342,7 +338,7 @@ const HeroMinimal = () => {
                 className="prose prose-invert max-w-none"
               >
                 <p className="text-sm lg:text-base text-muted-foreground leading-relaxed">
-                  {HERO_DESCRIPTION}
+                  {portfolioData.hero.description}
                 </p>
               </motion.div>
 
@@ -354,7 +350,7 @@ const HeroMinimal = () => {
                 className="flex items-center gap-4 pt-2"
               >
                 {[
-                  { href: "https://www.linkedin.com/in/yousef-mahmoud-157b23219", icon: Linkedin, label: "LinkedIn", color: "#00D4FF" },
+                  { href: "https://www.linkedin.com/in/7efnawi", icon: Linkedin, label: "LinkedIn", color: "#00D4FF" },
                   { href: "https://github.com/7efnawi", icon: Github, label: "GitHub", color: "#ffffff" },
                   { href: "https://wa.me/201017906167", icon: WhatsappIcon, label: "WhatsApp", color: "#16FF00" },
                   { href: "mailto:7efnaw.ii@gmail.com", icon: Mail, label: "Email", color: "#00D4FF" },
@@ -396,7 +392,7 @@ const HeroMinimal = () => {
                   asChild
                 >
                   <a
-                    href="/Yousef%20Mahmoud%20Hefnawi.pdf"
+                    href="/resume/Yousef-Mahmoud-Hefnawi-Data-Engineer.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center justify-center gap-2"

@@ -2,13 +2,13 @@
   "name": "Yousef Mahmoud",
   "hero": {
     "name": "Yousef Mahmoud",
-    "title": "Data Engineer | ICT Student | Python | SQL | Azure | ETL Pipelines | Power BI",
-    "description": "Turning chaotic data into reliable, high-speed pipelines that power critical business decisions. I engineer scalable ETL/ELT workflows and optimize databases using Python, SQL, and Azure—ensuring your data is always clean, automated, and production-ready.",
-    "image": "/profile_pic_updated.jpg"
+    "title": "Junior Data Engineer | ICT Student | Python | SQL | PySpark | dbt | Azure | ETL/ELT",
+    "description": "Junior Data Engineer and ICT undergraduate (GPA 3.28/4.0) with hands-on ETL/ELT experience at DEPI. Skilled in Python, SQL, PySpark, Databricks, dbt, Delta Lake, and Microsoft Azure—building reliable pipelines, clean data models, and analytics-ready lakehouses.",
+    "image": "/images/portraits/avatar.webp"
   },
   "skills": {
     "title": "My Skills",
-    "description": "A robust blend of data engineering workflows, analytical modeling, and technical proficiencies for scalable solutions.",
+    "description": "A robust blend of data engineering pipelines, analytical modeling, cloud platforms, and software engineering tools.",
     "hardSkills": [
       {
         "name": "Python",
@@ -19,12 +19,40 @@
         "iconUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg"
       },
       {
-        "name": "ETL / ELT",
-        "iconUrl": "https://img.icons8.com/fluency/48/data-configuration.png"
+        "name": "PySpark",
+        "iconUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apachespark/apachespark-original.svg"
+      },
+      {
+        "name": "dbt",
+        "iconUrl": "/images/logos/dbt.svg"
+      },
+      {
+        "name": "Apache Airflow",
+        "iconUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apacheairflow/apacheairflow-original.svg"
+      },
+      {
+        "name": "Delta Lake",
+        "iconUrl": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2300ADD8' d='M12 3L2 20h20L12 3zm0 4.4L18.4 18H5.6L12 7.4z'/%3E%3C/svg%3E"
+      },
+      {
+        "name": "Databricks",
+        "iconUrl": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23FF3621' d='M12 2L2 7.5 12 13l8.1-4.5v2.4L12 15.4 2 9.9v2.6L12 18l8.1-4.5v2.4L12 20.4 2 14.9v2.6L12 23l10-5.5v-2.6l-1.9-1 1.9-1.1v-2.6l-1.9-1L22 8.1V5.5L12 2z'/%3E%3C/svg%3E"
       },
       {
         "name": "Azure",
         "iconUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg"
+      },
+      {
+        "name": "PostgreSQL",
+        "iconUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg"
+      },
+      {
+        "name": "DuckDB",
+        "iconUrl": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%23FFF000' stroke='%231C1D20' stroke-width='1.5'/%3E%3Ccircle cx='9.5' cy='12' r='3.5' fill='%231C1D20'/%3E%3Crect x='14.5' y='10.5' width='4' height='3' rx='1.5' fill='%231C1D20'/%3E%3C/svg%3E"
+      },
+      {
+        "name": "Snowflake",
+        "iconUrl": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2329B5E8' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07M12 5l2.2-1.8M12 5L9.8 3.2M12 19l2.2 1.8M12 19l-2.2 1.8M5 12l-1.8-2.2M5 12l-1.8 2.2M19 12l1.8-2.2M19 12l1.8 2.2'/%3E%3C/svg%3E"
       },
       {
         "name": "Power BI",
@@ -47,20 +75,16 @@
         "iconUrl": "https://img.icons8.com/fluency/48/microsoft-excel-2025.png"
       },
       {
-        "name": "GitHub",
-        "iconUrl": "https://img.icons8.com/ios-glyphs/48/ffffff/github.png"
-      },
-      {
         "name": "Git",
         "iconUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg"
       },
       {
-        "name": "Matplotlib",
-        "iconUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/matplotlib/matplotlib-original.svg"
+        "name": "GitHub Actions",
+        "iconUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/githubactions/githubactions-original.svg"
       },
       {
-        "name": "Jupyter",
-        "iconUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original-wordmark.svg"
+        "name": "GitHub",
+        "iconUrl": "https://img.icons8.com/ios-glyphs/48/ffffff/github.png"
       }
     ],
     "softSkills": [
@@ -95,206 +119,341 @@
     ]
   },
   "projects": {
-      "title": "My Projects",
-      "projectList": [
-        {
-          "title": "Local Weather Data Platform & ETL Pipeline",
-          "category": "Data Engineering",
-          "description": "An enterprise-patterned data engineering ETL pipeline ingesting real-time meteorological observations for all 27 Egyptian governorates from the Open-Meteo REST API. Built with Medallion Architecture (Bronze, Silver, Gold), the pipeline features session pooling, data quality contracts, columnar Parquet storage, and an idempotent SQLite UPSERT engine for fast analytical querying.",
-          "technologies": [
-            "Python",
-            "Medallion Architecture",
-            "Parquet",
-            "SQLite",
-            "REST API",
-            "ETL Pipelines"
-          ],
-          "impact": "Engineered a fault-tolerant multi-tier pipeline with automated schema validation and columnar storage, ensuring 100% idempotent data synchronization across 27 regional endpoints.",
-          "github": "https://github.com/7efnawi/Weather-ETL",
-          "demo": "",
-          "image": "/weather data pipeline.png"
-        },
-        {
-          "title": "Retail Data Pipeline: Holiday Demand & Sales Analysis",
-          "category": "Data Engineering",
-          "description": "An end-to-end ETL pipeline evaluating holiday seasonality, promotional markdowns, and macroeconomic indicators across Walmart store departments. Ingests heterogeneous data by merging operational PostgreSQL transactional databases with columnar Parquet files across 230,000+ records, performing automated cleaning, skewed value imputation, and curated aggregations.",
-          "technologies": [
-            "Python",
-            "PostgreSQL",
-            "Apache Arrow / Parquet",
-            "ETL Pipelines",
-            "Pandas",
-            "Data Validation"
-          ],
-          "impact": "Unified relational databases and columnar Parquet telemetry across 230K+ transactions, automating statistical cleaning and delivering monthly aggregate models to evaluate seasonal demand surges.",
-          "github": "https://github.com/7efnawi/Building-a-Retail-Data-Pipeline",
-          "demo": "",
-          "image": "/retail data pipeline.png"
-        },
-        {
-          "title": "Order Control System (OMS)",
-          "category": "Software Engineering",
-          "description": "A production-grade, real-time order management platform built for multi-brand dark kitchen operations, managing 4 virtual restaurant brands and 6 delivery platforms. Eliminates manual spreadsheets with a deterministic status state machine, advisory locking for concurrency safety, zero-drift financial reconciliation, and native bilingual Arabic/English interfaces.",
-          "technologies": [
-            "Next.js",
-            "TypeScript",
-            "PostgreSQL",
-            "Prisma",
-            "Tailwind CSS",
-            "System Design"
-          ],
-          "impact": "Replaced fragmented operational spreadsheets with a sub-30s high-speed POS, real-time kitchen Kanban board with live prep timers, and 100% mathematically reconciled multi-channel revenue accounting.",
-          "github": "https://github.com/7efnawi/Orders-Management-System",
-          "demo": "",
-          "image": "/OMS.png"
-        },
-        {
-          "title": "Appointment Booking System",
-          "category": "Software Engineering",
-          "description": "Service-based businesses often lose revenue due to manual scheduling conflicts and inefficient booking processes. This project engineered a robust, automated appointment booking system to streamline reservations and manage real-time availability. The solution eliminates administrative bottlenecks and ensures a seamless user experience for both clients and staff.",
-          "technologies": [
-            "Python",
-            "SQL",
-            "Backend Development",
-            "System Design"
-          ],
-          "impact": "Automated the scheduling workflow, effectively eliminating manual booking errors and significantly improving overall operational efficiency.",
-          "github": "https://github.com/7efnawi/Appointment-Booking-System",
-          "demo": "",
-          "image": "/clinic appointmint.webp"
-        },
-        {
-          "title": "Sales Data Analysis",
-          "category": "Data Analysis",
-          "description": "A retail business was leaving revenue on the table by treating all products and regions equally. I broke down transaction-level data to spotlight top performers, flag underperforming regions, and map seasonal buying behavior. The dashboard gave leadership a single source of truth for inventory and marketing decisions.",
-          "technologies": [
-            "Python",
-            "Pandas",
-            "Matplotlib",
-            "Power BI"
-          ],
-          "impact": "Identified a 23% revenue gap between top- and bottom-performing regions, enabling stakeholders to reallocate marketing spend and optimize inventory positioning.",
-          "github": "https://github.com/7efnawi/Sales-Data-Analysis",
-          "demo": "",
-          "image": "/dataset-cover.jpg"
-        },
-        {
-          "title": "Retail Sales Data Analysis 2023",
-          "category": "Data Analysis",
-          "description": "Retail leadership needed a clear picture of 2023 performance to plan next year's growth. I tracked core KPIs—revenue, customer segments, and seasonal trends—across the full fiscal year. The analysis delivered a decision-ready report that pinpointed exactly where profits were won and lost.",
-          "technologies": [
-            "Python",
-            "Pandas",
-            "Matplotlib",
-            "EDA"
-          ],
-          "impact": "Engineered an end-to-end KPI dashboard that exposed seasonal revenue drivers, enabling leadership to improve quarterly forecasting accuracy and prioritize high-LTV segments.",
-          "github": "https://github.com/7efnawi/Retail-Sales-Data-Analysis",
-          "demo": "",
-          "image": "/sales_data.png"
-        },
-        {
-          "title": "YouTube Trending Videos Analysis",
-          "category": "Data Analysis",
-          "description": "What actually makes a YouTube video go viral? I analyzed thousands of trending videos to move beyond vanity metrics and identify the real engagement drivers behind explosive growth. The result is a data-backed playbook that content creators can use to maximize reach.",
-          "technologies": [
-            "Python",
-            "Pandas",
-            "Matplotlib",
-            "EDA"
-          ],
-          "impact": "Established a predictive engagement-efficiency framework that isolated the #1 metric driving viral growth, giving content strategists a measurable edge over competitors.",
-          "github": "https://github.com/7efnawi/CodeAlpha_Youtube-trending-videos",
-          "demo": "",
-          "image": "/youtube_pic.jpeg"
-        },
-        {
-          "title": "Los Angeles Crime Analysis",
-          "category": "Data Analysis",
-          "description": "LAPD needed sharper intelligence to deploy officers where and when crime is most likely to occur. I mapped 200K+ crime records across time, geography, and demographics to surface high-risk hot zones and peak-crime windows. The analysis turned raw incident reports into a deployable resource-allocation strategy.",
-          "technologies": [
-            "Python",
-            "Pandas",
-            "Seaborn",
-            "EDA"
-          ],
-          "impact": "Optimized patrol deployment recommendations by engineering geospatial heat maps and temporal crime models, reducing blind-spot coverage gaps for high-risk districts.",
-          "github": "https://github.com/7efnawi/Analyzing-Crime-in-Los-Angeles",
-          "demo": "",
-          "image": "/la_skyline.jpg"
-        },
-        {
-          "title": "Getting a Good Night's Sleep",
-          "category": "Data Analysis",
-          "description": "A health-tech stakeholder wanted to know which lifestyle factors actually move the needle on sleep quality. I analyzed multi-variable health data to isolate the habits with the strongest statistical impact on rest. The findings gave the client a focused roadmap for evidence-based product features.",
-          "technologies": [
-            "Python",
-            "Pandas",
-            "Seaborn",
-            "Statistical Analysis"
-          ],
-          "impact": "Uncovered that occupation type and exercise duration are 2× more predictive of sleep quality than diet, redirecting the client's product strategy toward higher-impact interventions.",
-          "github": "https://github.com/7efnawi/Getting-a-Good-Night-s-Sleep",
-          "demo": "",
-          "image": "/insomnia.jpg"
-        },
-        {
-          "title": "Nobel Prize Data Analysis",
-          "category": "Data Analysis",
-          "description": "Over 120 years of Nobel Prize data tells a powerful story about where global innovation comes from and how it's shifting. I analyzed laureate demographics, country trends, and category distributions to visualize the evolution of scientific excellence. The project transforms a century of awards into a compelling, data-driven narrative.",
-          "technologies": [
-            "Python",
-            "Pandas",
-            "Seaborn",
-            "Matplotlib"
-          ],
-          "impact": "Revealed that 3 countries account for 60%+ of all laureates and mapped a measurable decade-over-decade diversification trend, delivering a publication-ready visual story.",
-          "github": "https://github.com/7efnawi/Visualize-Nobel-prize",
-          "demo": "",
-          "image": "/Nobel_Prize.png"
-        },
-        {
-          "title": "AuraSense: Smart Context-Aware System using Object & Emotion Detection",
-          "category": "AI & IoT",
-          "description": "What if a room could read the mood? AuraSense fuses real-time object detection with facial emotion analysis to build context-aware smart environments. The system delivers automated, intelligent recommendations for retail, healthcare, and education spaces—powered entirely by computer vision.",
-          "technologies": [
-            "Python",
-            "YOLOv11x",
-            "Deep Learning",
-            "Computer Vision"
-          ],
-          "impact": "Engineered a dual-model CV pipeline processing live video feeds to simultaneously classify objects and emotions, enabling hyper-personalized environment responses in under 200ms.",
-          "github": "",
-          "demo": "https://drive.google.com/file/d/1_bKYstUGeqUD6rMB3hVdmqrsrvZAYtGd/view?usp=sharing",
-          "image": "/uploads/logo_withoutbg-1-.png"
-        }
-      ]
-    },
+    "title": "My Projects",
+    "description": "Selected data lakehouses, ETL pipelines, full-stack systems, mobile apps, and analytical case studies built with precision.",
+    "projectList": [
+      {
+        "title": "Logistics Control Tower — Lambda Data Lakehouse",
+        "category": "Data Engineering",
+        "description": "DEPI graduation capstone — an end-to-end Lambda Data Lakehouse for Egyptian port shipments delivering shipment visibility, ETA delay-risk scoring, and SLA governance. Built the PySpark batch layer producing Gold-layer Parquet facts over Delta Lake, and led the Azure Synapse serving layer alongside dbt analytics (3 staging models, 1 intermediate model, and 4 KPI marts: on-time delivery, port dwell, customs, and carrier scorecards) orchestrated with Apache Airflow and runnable locally on DuckDB.",
+        "technologies": [
+          "PySpark",
+          "Delta Lake",
+          "dbt",
+          "Azure Synapse",
+          "Apache Airflow",
+          "DuckDB",
+          "SQL"
+        ],
+        "impact": "Achieved 99.07% ETA delay-risk scoring accuracy across 2,894 evaluated shipments and enforced reliability across 4 production KPI marts with 51 automated dbt data quality tests.",
+        "github": "https://github.com/7efnawi/Logistics-Control-Tower",
+        "demo": "",
+        "image": "/images/projects/logistics-control-tower.webp"
+      },
+      {
+        "title": "Local Weather Data Platform & ETL Pipeline",
+        "category": "Data Engineering",
+        "description": "An automated Python ETL pipeline ingesting real-time meteorological observations for all 27 Egyptian governorates from the Open-Meteo REST API. Structured with Medallion Architecture (Bronze, Silver, Gold), featuring structured pandas time-series transforms, schema quality contracts, columnar Parquet storage, and DuckDB / SQLite loading for fast analytical querying.",
+        "technologies": [
+          "Python",
+          "DuckDB",
+          "Medallion Architecture",
+          "Parquet",
+          "SQLite",
+          "REST API"
+        ],
+        "impact": "Engineered a fault-tolerant, idempotent multi-tier pipeline with automated data quality validation and error handling across all 27 Egyptian governorates.",
+        "github": "https://github.com/7efnawi/Weather-ETL",
+        "demo": "",
+        "image": "/images/projects/weather-etl.webp"
+      },
+      {
+        "title": "Retail Data Pipeline: Holiday Demand & Sales Analysis",
+        "category": "Data Engineering",
+        "description": "An end-to-end retail ETL pipeline extracting, cleaning, and transforming multi-source e-commerce and Walmart store data from PostgreSQL and columnar Parquet files across 230,000+ records. Evaluates holiday seasonality, promotional markdowns, and macroeconomic indicators with automated imputation, schema validation, and curated BI-ready aggregations.",
+        "technologies": [
+          "Python",
+          "PostgreSQL",
+          "Apache Arrow / Parquet",
+          "ETL Pipelines",
+          "Pandas",
+          "Data Validation"
+        ],
+        "impact": "Unified relational databases and columnar Parquet telemetry across 230K+ records, delivering analytics-ready monthly aggregate models optimized for business reporting.",
+        "github": "https://github.com/7efnawi/Building-a-Retail-Data-Pipeline",
+        "demo": "",
+        "image": "/images/projects/retail-data-pipeline.webp"
+      },
+      {
+        "title": "Order Control System (OMS)",
+        "category": "Software Engineering",
+        "description": "A production-grade, full-stack multi-brand restaurant ordering and management platform delivered for a paying client, managing virtual restaurant brands and delivery platforms. Features order intake, live kitchen Kanban board, delivery tracking, shift/cash handling, zero-drift financial reconciliation, and native Arabic RTL interfaces.",
+        "technologies": [
+          "Next.js",
+          "TypeScript",
+          "PostgreSQL",
+          "Prisma",
+          "Tailwind CSS",
+          "System Design"
+        ],
+        "impact": "Replaced fragmented operational spreadsheets with a single live operations dashboard, relational data model, and API layer achieving mathematically reconciled multi-channel accounting.",
+        "github": "https://github.com/7efnawi/Orders-Management-System",
+        "demo": "",
+        "image": "/images/projects/oms.png"
+      },
+      {
+        "title": "Qutfa — AI Code Snippet Manager",
+        "category": "Software Engineering",
+        "description": "An AI-powered code snippet manager built with Next.js 16, Supabase, and Google Gemini AI. Automatically detects programming languages, generates descriptive titles, writes concise summaries, and tags saved snippets inside a clean, high-performance frosted-glass workspace.",
+        "technologies": [
+          "Next.js",
+          "TypeScript",
+          "Supabase",
+          "Gemini AI",
+          "Tailwind CSS"
+        ],
+        "impact": "Eliminated manual snippet organization by automating language detection, summarization, and semantic tagging with secure Supabase authentication and avatar storage.",
+        "github": "https://github.com/7efnawi/qutfa",
+        "demo": "",
+        "image": "/images/projects/qutfa.webp"
+      },
+      {
+        "title": "Inventory Management System (IMS)",
+        "category": "Software Engineering",
+        "description": "A decoupled, full-stack SaaS platform for real-time inventory and supply chain management across multi-branch warehouses. Routes all client mutations through a validated FastAPI backend over Supabase with React, TypeScript, and TanStack React Query for reliable stock operations and supplier manifests.",
+        "technologies": [
+          "React",
+          "TypeScript",
+          "FastAPI",
+          "Supabase",
+          "Tailwind CSS",
+          "Python"
+        ],
+        "impact": "Centralized multidimensional stock operations and supplier manifests behind a validated API layer, preventing direct browser-to-database mutations and race conditions.",
+        "github": "https://github.com/7efnawi/Inventory-Management-System",
+        "demo": "",
+        "image": "/images/projects/inventory-management.webp"
+      },
+      {
+        "title": "Pharmacy Management System (PMS)",
+        "category": "Software Engineering",
+        "description": "An event-driven desktop application engineered with C# Windows Forms (.NET 10) following Clean Layered Architecture. Features custom GDI+ stock-level visualizations, low-stock and expiry alerting, POS sales dialogs, prescription management, and CSV export.",
+        "technologies": [
+          "C#",
+          ".NET 10",
+          "Windows Forms",
+          "Clean Architecture",
+          "Unit Testing"
+        ],
+        "impact": "Delivered a zero-warning, zero-error build backed by a 59/59 passing automated test suite (100%) covering domain rules, inventory alerts, and sales workflows.",
+        "github": "https://github.com/7efnawi/Pharmacy-Management-System",
+        "demo": "",
+        "image": "/images/projects/pharmacy-management.png"
+      },
+      {
+        "title": "Evently — Event Planning & Management App",
+        "category": "Mobile Development",
+        "description": "A cross-platform Flutter mobile application for discovering, planning, and managing events. Strictly structured with Feature-First Clean Architecture, Provider state management, Firebase backend integration, dynamic light/dark theming, and full English/Arabic localization.",
+        "technologies": [
+          "Flutter",
+          "Dart",
+          "Provider",
+          "Firebase",
+          "Clean Architecture"
+        ],
+        "impact": "Built a bilingual, theme-aware mobile experience with Firestore security rules and modular feature boundaries ready for scalable team development.",
+        "github": "https://github.com/7efnawi/Evently",
+        "demo": "",
+        "image": "/images/projects/evently.webp"
+      },
+      {
+        "title": "ClassTrack — Smart Mobile Attendance & Quiz System",
+        "category": "Mobile Development",
+        "description": "A smart university attendance and quiz mobile app engineered to prevent proxy attendance using GPS geofencing and strict 2-minute verification windows. Built with Flutter, Dart, and Firebase with dual instructor-controlled verification modes.",
+        "technologies": [
+          "Flutter",
+          "Dart",
+          "Firebase",
+          "GPS Geofencing"
+        ],
+        "impact": "Eliminated fraudulent paper sign-in workflows by pairing real-time geolocation boundaries with time-boxed verification sessions managed live by instructors.",
+        "github": "https://github.com/7efnawi/class_track",
+        "demo": "",
+        "image": "/images/projects/classtrack.webp"
+      },
+      {
+        "title": "Grandmaster Chess Engine & GUI",
+        "category": "Software Engineering",
+        "description": "A complete chess engine and desktop GUI built in Python and Pygame featuring castling, en passant, promotion, chess clocks, algebraic move logging, and PGN export. Includes both a custom Negamax AI (with alpha-beta pruning and MVV-LVA move ordering) and Stockfish UCI integration.",
+        "technologies": [
+          "Python",
+          "Pygame",
+          "Alpha-Beta Pruning",
+          "Stockfish UCI",
+          "Algorithms"
+        ],
+        "impact": "Implemented full FIDE rule validation alongside dual AI opponents supporting Blitz/Rapid time controls, hints, undo history, and portable game notation exports.",
+        "github": "https://github.com/7efnawi/Grandmaster-Chess",
+        "demo": "",
+        "image": "/images/projects/grandmaster-chess.png"
+      },
+      {
+        "title": "Appointment Booking System",
+        "category": "Software Engineering",
+        "description": "An automated appointment booking system designed to streamline reservations and manage real-time availability for service-based businesses, eliminating manual scheduling conflicts and administrative bottlenecks.",
+        "technologies": [
+          "Python",
+          "SQL",
+          "Backend Development",
+          "System Design"
+        ],
+        "impact": "Automated the scheduling workflow, eliminating manual booking errors and significantly improving operational efficiency.",
+        "github": "https://github.com/7efnawi/Appointment-Booking-System",
+        "demo": "",
+        "image": "/images/projects/appointment-booking.webp"
+      },
+      {
+        "title": "Sales Data Analysis",
+        "category": "Data Analysis",
+        "description": "Broken-down transaction-level analysis spotlighting top performers, underperforming regions, and seasonal buying behavior to give leadership a single source of truth for inventory and marketing decisions.",
+        "technologies": [
+          "Python",
+          "Pandas",
+          "Matplotlib",
+          "Power BI"
+        ],
+        "impact": "Identified a 23% revenue gap between top- and bottom-performing regions, enabling stakeholders to reallocate marketing spend and optimize inventory positioning.",
+        "github": "https://github.com/7efnawi/Sales-Data-Analysis",
+        "demo": "",
+        "image": "/images/projects/sales-analysis.jpg"
+      },
+      {
+        "title": "Retail Sales Data Analysis 2023",
+        "category": "Data Analysis",
+        "description": "Full-year 2023 retail performance analysis tracking core KPIs—revenue, customer segments, and seasonal trends—across 50K+ transactions to deliver a decision-ready report pinpointing where profits were won and lost.",
+        "technologies": [
+          "Python",
+          "Pandas",
+          "Matplotlib",
+          "EDA"
+        ],
+        "impact": "Engineered an end-to-end KPI report exposing seasonal revenue drivers, helping improve quarterly forecasting accuracy and prioritize high-LTV segments.",
+        "github": "https://github.com/7efnawi/Retail-Sales-Data-Analysis",
+        "demo": "",
+        "image": "/images/projects/retail-sales-2023.png"
+      },
+      {
+        "title": "YouTube Trending Videos Analysis",
+        "category": "Data Analysis",
+        "description": "Analyzed thousands of trending videos to move beyond vanity metrics and isolate the real engagement drivers behind viral growth, delivering a data-backed playbook for content creators.",
+        "technologies": [
+          "Python",
+          "Pandas",
+          "Matplotlib",
+          "EDA"
+        ],
+        "impact": "Established an engagement-efficiency framework isolating the key metrics driving viral reach and viewer retention.",
+        "github": "https://github.com/7efnawi/CodeAlpha_Youtube-trending-videos",
+        "demo": "",
+        "image": "/images/projects/youtube-trending.jpeg"
+      },
+      {
+        "title": "Los Angeles Crime Analysis",
+        "category": "Data Analysis",
+        "description": "Mapped 200K+ LAPD incident records across time, geography, and demographics to surface high-risk hot zones and peak-crime windows for resource-allocation strategy.",
+        "technologies": [
+          "Python",
+          "Pandas",
+          "Seaborn",
+          "EDA"
+        ],
+        "impact": "Engineered geospatial heat maps and temporal crime models to highlight high-risk districts and coverage gaps.",
+        "github": "https://github.com/7efnawi/Analyzing-Crime-in-Los-Angeles",
+        "demo": "",
+        "image": "/images/projects/la-crime.jpg"
+      },
+      {
+        "title": "Getting a Good Night's Sleep",
+        "category": "Data Analysis",
+        "description": "Multi-variable health data analysis isolating the lifestyle habits with the strongest statistical impact on sleep quality to guide evidence-based product features.",
+        "technologies": [
+          "Python",
+          "Pandas",
+          "Seaborn",
+          "Statistical Analysis"
+        ],
+        "impact": "Uncovered that occupation type and exercise duration are 2× more predictive of sleep quality than diet.",
+        "github": "https://github.com/7efnawi/Getting-a-Good-Night-s-Sleep",
+        "demo": "",
+        "image": "/images/projects/sleep-analysis.jpg"
+      },
+      {
+        "title": "Nobel Prize Data Analysis",
+        "category": "Data Analysis",
+        "description": "Analyzed over 120 years of Nobel Prize laureate demographics, country trends, and category distributions to visualize the global evolution of scientific excellence.",
+        "technologies": [
+          "Python",
+          "Pandas",
+          "Seaborn",
+          "Matplotlib"
+        ],
+        "impact": "Revealed that 3 countries account for 60%+ of all laureates and mapped decade-over-decade diversification trends.",
+        "github": "https://github.com/7efnawi/Visualize-Nobel-prize",
+        "demo": "",
+        "image": "/images/projects/nobel-prize.png"
+      },
+      {
+        "title": "AuraSense: Smart Context-Aware System using Object & Emotion Detection",
+        "category": "AI & IoT",
+        "description": "Real-time computer vision system fusing object detection with facial emotion analysis to build context-aware smart environments for retail, healthcare, and education.",
+        "technologies": [
+          "Python",
+          "YOLOv11x",
+          "Deep Learning",
+          "Computer Vision"
+        ],
+        "impact": "Engineered a dual-model CV pipeline processing live video feeds to classify objects and emotions in under 200ms.",
+        "github": "",
+        "demo": "https://drive.google.com/file/d/1_bKYstUGeqUD6rMB3hVdmqrsrvZAYtGd/view?usp=sharing",
+        "image": "/images/projects/aurasense.png"
+      }
+    ]
+  },
   "experience": {
     "title": "Professional Experience",
-    "description": "Hands-on experience engineering scalable ETL/ELT pipelines, optimizing databases, and collaborating in Agile workflows.",
+    "description": "Hands-on experience engineering scalable ETL/ELT pipelines, lakehouses, and full-stack software systems.",
     "experienceList": [
       {
         "title": "Data Engineering Intern",
         "company": "Digital Egypt Pioneers Initiative (DEPI)",
         "location": "Egypt · Hybrid",
-        "period": "Jul 2026 – Present",
+        "period": "Jul 2026 – Dec 2026",
         "logos": [
-          "/DEPI - logo.png",
-          "/وزارة الاتصالات لوجو.png"
+          "/images/logos/depi.png",
+          "/images/logos/mcit.png"
         ],
         "achievements": [
-          "Built and optimized ETL/ELT pipelines using SQL and Python, applying Microsoft Azure cloud-based data engineering concepts to real-world workflows.",
-          "Applied data modeling, cleaning, and validation techniques within an Agile, Git-based team to support scalable analytics and BI solutions."
+          "Built and optimized ETL/ELT (Extract, Transform, Load) pipelines using SQL and Python, applying Microsoft Azure cloud-based data engineering concepts to real-world workflows.",
+          "Applied data modeling, cleaning, and validation techniques within an Agile Git/GitHub team supporting scalable analytics and BI solutions."
         ],
         "technologies": [
           "Python",
           "SQL",
-          "ETL / ELT",
+          "PySpark",
+          "dbt",
+          "Delta Lake",
           "Azure",
-          "Data Modeling",
           "Git",
           "Agile"
+        ]
+      },
+      {
+        "title": "Software Developer — Client Project / Freelance",
+        "company": "Orders Management System",
+        "location": "Remote",
+        "period": "2026",
+        "logos": [],
+        "achievements": [
+          "Built and shipped a full-stack multi-brand restaurant ordering system in TypeScript for a paying client, with order intake, live kitchen board, delivery, shift/cash handling, and an Arabic RTL interface.",
+          "Designed the relational data model and API layer end to end, replacing scattered spreadsheets with a single live operations dashboard."
+        ],
+        "technologies": [
+          "TypeScript",
+          "Next.js",
+          "PostgreSQL",
+          "Prisma",
+          "REST API",
+          "System Design"
         ]
       }
     ]
@@ -304,21 +463,21 @@
     "description": "",
     "educationList": [
       {
-        "degree": "Pearson BTEC International Level 3 Extended Diploma",
-        "specialization": "Electrical and Electronics Engineering",
-        "institution": "El Salam Technical Integrated Cluster",
-        "location": "El Salam, Cairo, Egypt",
-        "period": "Graduation: May 2023",
-        "gpa": "95.4% (Triple-grade DISTINCTION DISTINCTION MERIT)",
-        "highlights": []
-      },
-      {
         "degree": "Bachelor of Technology in Information Technology",
         "specialization": "Information and Communication Technology",
         "institution": "New Cairo Technological University",
         "location": "New Cairo, Egypt",
-        "period": "Expected Graduation: May 2027",
-        "gpa": "Until Now: 3.28/4.0",
+        "period": "2023 – Jul 2027 (Expected)",
+        "gpa": "GPA: 3.28/4.0",
+        "highlights": []
+      },
+      {
+        "degree": "Pearson BTEC International Level 3 Extended Diploma",
+        "specialization": "Electrical and Electronics Engineering",
+        "institution": "El Salam Technical Integrated Cluster",
+        "location": "El Salam, Cairo, Egypt",
+        "period": "2020 – 2023",
+        "gpa": "Grade: 95.4% (Triple-grade D*DM)",
         "highlights": []
       }
     ],
@@ -345,7 +504,15 @@
         "date": "Nov 2025",
         "credential": "",
         "link": "https://www.theforage.com/completion-certificates/SKZxezskWgmFjRvj9/Pchc5rEGyCeozqY5Z_SKZxezskWgmFjRvj9_yD2DbzhA3NZg44W63_1762377932324_completion_certificate.pdf",
-        "icon": "/cropped-Forage_Logo_Icon_Horiz_Green_RGB.png"
+        "icon": "/images/logos/forage.png"
+      },
+      {
+        "title": "GitHub Foundations",
+        "issuer": "DataCamp",
+        "date": "Sep 2025",
+        "credential": "",
+        "link": "https://www.datacamp.com/completed/statement-of-accomplishment/track/4f36bdca39a9da90761816659ba24e4b09357c6a?utm_medium=organic_social&utm_campaign=sharewidget&utm_content=soa&utm_source=copylink",
+        "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath fill='%2322c55e' d='M12.946 18.151v-5.239L21.209 8.2L19.2 7.048l-6.254 3.567V5.36c0-.356-.192-.689-.5-.866L4.922.177a1.434 1.434 0 0 0-1.455.044a1.438 1.438 0 0 0-.676 1.224v14.777A1.44 1.44 0 0 0 4.92 17.49l6.032-3.44v4.683a1 1 0 0 0 .504.867l7.73 4.4l2.01-1.152l-8.25-4.697zM10.953 5.938v5.814L4.785 15.27V2.4l6.168 3.539v-.001z'%3E%3C/path%3E%3C/svg%3E"
       },
       {
         "title": "Python Data Fundamentals",
@@ -364,12 +531,20 @@
         "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath fill='%2322c55e' d='M12.946 18.151v-5.239L21.209 8.2L19.2 7.048l-6.254 3.567V5.36c0-.356-.192-.689-.5-.866L4.922.177a1.434 1.434 0 0 0-1.455.044a1.438 1.438 0 0 0-.676 1.224v14.777A1.44 1.44 0 0 0 4.92 17.49l6.032-3.44v4.683a1 1 0 0 0 .504.867l7.73 4.4l2.01-1.152l-8.25-4.697zM10.953 5.938v5.814L4.785 15.27V2.4l6.168 3.539v-.001z'%3E%3C/path%3E%3C/svg%3E"
       },
       {
-        "title": "GitHub Foundations",
+        "title": "Intermediate Python",
         "issuer": "DataCamp",
-        "date": "Sep 2025",
+        "date": "Aug 2025",
         "credential": "",
-        "link": "https://www.datacamp.com/completed/statement-of-accomplishment/track/4f36bdca39a9da90761816659ba24e4b09357c6a?utm_medium=organic_social&utm_campaign=sharewidget&utm_content=soa&utm_source=copylink",
+        "link": "https://www.datacamp.com/completed/statement-of-accomplishment/course/63ccc2560823b51caf56588d12013cf7ac01a657",
         "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath fill='%2322c55e' d='M12.946 18.151v-5.239L21.209 8.2L19.2 7.048l-6.254 3.567V5.36c0-.356-.192-.689-.5-.866L4.922.177a1.434 1.434 0 0 0-1.455.044a1.438 1.438 0 0 0-.676 1.224v14.777A1.44 1.44 0 0 0 4.92 17.49l6.032-3.44v4.683a1 1 0 0 0 .504.867l7.73 4.4l2.01-1.152l-8.25-4.697zM10.953 5.938v5.814L4.785 15.27V2.4l6.168 3.539v-.001z'%3E%3C/path%3E%3C/svg%3E"
+      },
+      {
+        "title": "Mastering Object-Oriented Programming (OOP) using C++",
+        "issuer": "MaharaTech - ITIMooca",
+        "date": "Jul 2025",
+        "credential": "VXdEPox6dM",
+        "link": "https://maharatech.gov.eg/mod/customcert/verify_certificate.php?code=VXdEPox6dM&qrcode=1",
+        "icon": "https://maharatech.gov.eg/theme/edumy/pix/home/maharaEN.png"
       },
       {
         "title": "Computer Network Fundamentals",
@@ -426,22 +601,6 @@
         "credential": "",
         "link": "https://ude.my/UC-973386c7-6712-4fac-b643-be4f147e9edb",
         "icon": "https://www.vectorlogo.zone/logos/udemy/udemy-icon.svg"
-      },
-      {
-        "title": "Mastering Object-Oriented Programming (OOP) using C++",
-        "issuer": "MaharaTech - ITIMooca",
-        "date": "Jul 2025",
-        "credential": "VXdEPox6dM",
-        "link": "https://maharatech.gov.eg/mod/customcert/verify_certificate.php?code=VXdEPox6dM&qrcode=1",
-        "icon": "https://maharatech.gov.eg/theme/edumy/pix/home/maharaEN.png"
-      },
-      {
-        "title": "Intermediate Python",
-        "issuer": "DataCamp",
-        "date": "Aug 2025",
-        "credential": "",
-        "link": "https://www.datacamp.com/completed/statement-of-accomplishment/course/63ccc2560823b51caf56588d12013cf7ac01a657",
-        "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath fill='%2322c55e' d='M12.946 18.151v-5.239L21.209 8.2L19.2 7.048l-6.254 3.567V5.36c0-.356-.192-.689-.5-.866L4.922.177a1.434 1.434 0 0 0-1.455.044a1.438 1.438 0 0 0-.676 1.224v14.777A1.44 1.44 0 0 0 4.92 17.49l6.032-3.44v4.683a1 1 0 0 0 .504.867l7.73 4.4l2.01-1.152l-8.25-4.697zM10.953 5.938v5.814L4.785 15.27V2.4l6.168 3.539v-.001z'%3E%3C/path%3E%3C/svg%3E"
       }
     ],
     "publications": []
@@ -451,7 +610,7 @@
     "description": "Feel free to reach out for collaboration, questions, or opportunities.",
     "formTitle": "Send a Message",
     "connectTitle": "Let's Connect",
-    "connectDescription": "I'm open to discussing Data Analyst opportunities, projects, research, or networking in AI and data science.",
+    "connectDescription": "I'm open to discussing Junior Data Engineer opportunities, data pipeline projects, research, or collaboration.",
     "followMeTitle": "Follow Me",
     "contactInfo": [
       {
@@ -463,7 +622,7 @@
       {
         "icon": "Phone",
         "title": "Phone",
-        "value": "+201017906167",
+        "value": "+20 101 790 6167",
         "link": "tel:+201017906167"
       }
     ],
@@ -471,8 +630,14 @@
       {
         "icon": "Linkedin",
         "platform": "LinkedIn",
-        "url": "https://www.linkedin.com/in/yousef-mahmoud-157b23219",
-        "username": "yousef-mahmoud-157b23219"
+        "url": "https://www.linkedin.com/in/7efnawi",
+        "username": "7efnawi"
+      },
+      {
+        "icon": "Github",
+        "platform": "GitHub",
+        "url": "https://github.com/7efnawi",
+        "username": "@7efnawi"
       },
       {
         "icon": "Facebook",
@@ -485,12 +650,6 @@
         "platform": "Instagram",
         "url": "https://www.instagram.com/7efnaw.i/",
         "username": "@7efnaw.i"
-      },
-      {
-        "icon": "Github",
-        "platform": "GitHub",
-        "url": "https://github.com/7efnawi",
-        "username": "@7efnawi"
       },
       {
         "icon": "Tiktok",

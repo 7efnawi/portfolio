@@ -37,17 +37,17 @@ const highlights = [
 
 const featuredProjects = [
   {
-    title: "AuraSense Smart Context-Aware System",
+    title: "Logistics Control Tower — Lambda Data Lakehouse",
     icon: BrainCircuit,
     color: "#00D4FF",
   },
   {
-    title: "Retail Sales Data Analysis 2023",
+    title: "Local Weather Data Platform & ETL Pipeline",
     icon: LineChart,
     color: "#16FF00",
   },
   {
-    title: "Sales Data Analysis",
+    title: "Order Control System (OMS)",
     icon: Activity,
     color: "#8B5CF6",
   },
@@ -120,7 +120,7 @@ const AboutEnhanced = () => {
 
               {/* ─ Tech chips ─ */}
               <div className="flex flex-wrap justify-center gap-2">
-                {["Python", "SQL", "ETL / ELT", "Azure", "Power BI", "Data Modeling", "Scikit-learn", "Pandas"].map(
+                {["Python", "SQL", "PySpark", "dbt", "Delta Lake", "Azure", "Airflow", "Power BI"].map(
                   (tech) => (
                     <span
                       key={tech}

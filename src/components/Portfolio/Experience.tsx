@@ -108,17 +108,19 @@ const Experience = () => {
                       <h3 className="text-xl sm:text-2xl font-bold text-white group-hover:text-[#00D4FF] transition-colors tracking-tight">
                         {exp.title}
                       </h3>
-                      <Badge 
-                        className="border-none text-xs font-semibold px-2.5 py-0.5 inline-flex items-center gap-1.5"
-                        style={{
-                          background: 'rgba(22, 255, 0, 0.12)',
-                          border: '1px solid rgba(22, 255, 0, 0.35)',
-                          color: '#16FF00',
-                        }}
-                      >
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#16FF00] animate-pulse" />
-                        Active
-                      </Badge>
+                      {exp.period.toLowerCase().includes("present") && (
+                        <Badge 
+                          className="border-none text-xs font-semibold px-2.5 py-0.5 inline-flex items-center gap-1.5"
+                          style={{
+                            background: 'rgba(22, 255, 0, 0.12)',
+                            border: '1px solid rgba(22, 255, 0, 0.35)',
+                            color: '#16FF00',
+                          }}
+                        >
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#16FF00] animate-pulse" />
+                          Active
+                        </Badge>
+                      )}
                     </div>
 
                     <div className="text-base sm:text-lg font-medium text-slate-200">
