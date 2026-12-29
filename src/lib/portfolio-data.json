@@ -4,7 +4,45 @@
     "name": "Yousef Mahmoud",
     "title": "Data Engineer | ICT Student | Python | SQL | Azure | ETL Pipelines | Power BI",
     "description": "Turning chaotic data into reliable, high-speed pipelines that power critical business decisions. I engineer scalable ETL/ELT workflows and optimize databases using Python, SQL, and Azure—ensuring your data is always clean, automated, and production-ready.",
-    "image": "/profile_pic_updated.jpg"
+    "image": "/profile_pic.webp"
+  },
+  "editorial": {
+    "brandCreditPrefix": "Code by",
+    "brandFirstName": "Yousef",
+    "brandLastName": "Mahmoud",
+    "locationLine1": "Located in",
+    "locationLine2": "Cairo, Egypt",
+    "roleLine1": "Data Engineer",
+    "roleLine2": "& Analytics Builder",
+    "introHeadline": "Turning chaotic data into reliable, high-speed pipelines that power critical business decisions. Clean architecture, always production-ready.",
+    "introSubtext": "The combination of my passion for data engineering, SQL modeling & analytical storytelling positions me to turn raw data into clarity.",
+    "workHeadline": "Building reliable data pipelines & digital systems",
+    "aboutHeadline": "Engineering clarity from complex data",
+    "aboutTagline": "Always building & optimizing...",
+    "aboutImage": "/uploads/profile_pic.jpg",
+    "contactHeadline": "Let's start a project together",
+    "resumeUrl": "/Yousef%20Mahmoud%20Hefnawi.pdf",
+    "whatsappUrl": "https://wa.me/201017906167?text=Hello%20Yousef!%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20connect.",
+    "version": "2026 © Edition",
+    "timezone": "Africa/Cairo",
+    "timezoneLabel": "Cairo",
+    "services": [
+      {
+        "index": "01",
+        "title": "Data Engineering & ETL",
+        "description": "Designing fault-tolerant ETL/ELT workflows, Medallion pipelines, automated schema validation, and columnar Parquet storage with Python and Azure."
+      },
+      {
+        "index": "02",
+        "title": "SQL & Data Modeling",
+        "description": "Architecting normalized relational schemas, idempotent UPSERT engines, query optimization, and scalable PostgreSQL and SQLite data models."
+      },
+      {
+        "index": "03",
+        "title": "Analytics & BI Systems",
+        "description": "Translating curated datasets into executive Power BI dashboards, statistical EDA, and decision-ready KPI reporting that drives real action."
+      }
+    ]
   },
   "skills": {
     "title": "My Skills",
@@ -95,7 +133,8 @@
     ]
   },
   "projects": {
-      "title": "My Projects",
+    "title": "My Projects",
+    "description": "Selected data engineering pipelines, full-stack systems, and analytical case studies built with precision.",
       "projectList": [
         {
           "title": "Local Weather Data Platform & ETL Pipeline",

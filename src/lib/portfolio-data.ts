@@ -1,30 +1,57 @@
-import { LucideIcon } from "lucide-react";
-
-interface HeroData {
+export interface HeroData {
   name: string;
   title: string;
   description: string;
   image: string;
 }
 
-interface HardSkill {
+export interface ServiceItem {
+  index: string;
+  title: string;
+  description: string;
+}
+
+export interface EditorialData {
+  brandCreditPrefix: string;
+  brandFirstName: string;
+  brandLastName: string;
+  locationLine1: string;
+  locationLine2: string;
+  roleLine1: string;
+  roleLine2: string;
+  introHeadline: string;
+  introSubtext: string;
+  workHeadline: string;
+  aboutHeadline: string;
+  aboutTagline: string;
+  aboutImage: string;
+  contactHeadline: string;
+  resumeUrl: string;
+  whatsappUrl: string;
+  version: string;
+  timezone: string;
+  timezoneLabel: string;
+  services: ServiceItem[];
+}
+
+export interface HardSkill {
   name: string;
   iconUrl: string;
 }
 
-interface SoftSkill {
+export interface SoftSkill {
   name: string;
   icon: string;
 }
 
-interface SkillsData {
+export interface SkillsData {
   title: string;
   description: string;
   hardSkills: HardSkill[];
   softSkills: SoftSkill[];
 }
 
-interface Project {
+export interface Project {
   title: string;
   category: string;
   description: string;
@@ -35,13 +62,13 @@ interface Project {
   image: string;
 }
 
-interface ProjectsData {
+export interface ProjectsData {
   title: string;
   description: string;
   projectList: Project[];
 }
 
-interface Experience {
+export interface ExperienceItem {
   title: string;
   company: string;
   location: string;
@@ -51,13 +78,13 @@ interface Experience {
   technologies: string[];
 }
 
-interface ExperienceData {
+export interface ExperienceData {
   title: string;
   description: string;
-  experienceList: Experience[];
+  experienceList: ExperienceItem[];
 }
 
-interface EducationItem {
+export interface EducationItem {
   degree: string;
   specialization: string;
   institution: string;
@@ -67,7 +94,7 @@ interface EducationItem {
   highlights: string[];
 }
 
-interface Certification {
+export interface Certification {
   title: string;
   issuer: string;
   date: string;
@@ -76,14 +103,14 @@ interface Certification {
   icon?: string;
 }
 
-interface Publication {
+export interface Publication {
   title: string;
   journal: string;
   date: string;
   link: string;
 }
 
-interface EducationData {
+export interface EducationData {
   title: string;
   description: string;
   educationList: EducationItem[];
@@ -91,21 +118,21 @@ interface EducationData {
   publications: Publication[];
 }
 
-interface ContactInfo {
+export interface ContactInfo {
   icon: string;
   title: string;
   value: string;
   link: string;
 }
 
-interface SocialLink {
+export interface SocialLink {
   icon: string;
   platform: string;
   url: string;
   username: string;
 }
 
-interface ContactData {
+export interface ContactData {
   title: string;
   description: string;
   formTitle: string;
@@ -116,9 +143,10 @@ interface ContactData {
   socialLinks: SocialLink[];
 }
 
-interface PortfolioData {
+export interface PortfolioData {
   name: string;
   hero: HeroData;
+  editorial: EditorialData;
   skills: SkillsData;
   projects: ProjectsData;
   experience: ExperienceData;
@@ -126,9 +154,52 @@ interface PortfolioData {
   contact: ContactData;
 }
 
-// Import JSON controlled by Decap CMS and re-export to keep existing imports working
-// Types remain above for editor intellisense; you can later enforce them with `as PortfolioData`.
-// Note: resolveJsonModule is enabled in tsconfig.app.json
 import jsonData from "./portfolio-data.json";
 
 export const portfolioData = jsonData as unknown as PortfolioData;
+
+/**
+ * Converts a project title to a clean, deterministic URL slug.
+ */
+export function slugifyProject(title: string): string {
+  return title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+/**
+ * Looks up a project and its index from a URL slug.
+ */
+export function getProjectBySlug(
+  slug: string
+): { project: Project; index: number } | null {
+  const index = portfolioData.projects.projectList.findIndex(
+    (p) => slugifyProject(p.title) === slug
+  );
+  if (index === -1) return null;
+  return { project: portfolioData.projects.projectList[index], index };
+}
+
+/**
+ * Returns the next project in cyclic order for case-study navigation.
+ */
+export function getNextProject(
+  currentIndex: number
+): { project: Project; slug: string } {
+  const list = portfolioData.projects.projectList;
+  const nextIndex = (currentIndex + 1) % list.length;
+  const next = list[nextIndex];
+  return { project: next, slug: slugifyProject(next.title) };
+}
+
+/**
+ * Safely encodes public asset paths that may contain spaces or Unicode characters.
+ */
+export function safeAssetUrl(path: string): string {
+  if (!path) return "";
+  if (path.startsWith("http://") || path.startsWith("https://") || path.startsWith("data:")) {
+    return path;
+  }
+  return encodeURI(path);
+}

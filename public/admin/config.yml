@@ -30,6 +30,37 @@ collections:
               - { label: "Title", name: "title", widget: "string" }
               - { label: "Description", name: "description", widget: "text" }
               - { label: "Image", name: "image", widget: "image" }
+          - label: "Editorial"
+            name: "editorial"
+            widget: "object"
+            required: false
+            fields:
+              - { label: "Brand Credit Prefix", name: "brandCreditPrefix", widget: "string" }
+              - { label: "Brand First Name", name: "brandFirstName", widget: "string" }
+              - { label: "Brand Last Name", name: "brandLastName", widget: "string" }
+              - { label: "Location Line 1", name: "locationLine1", widget: "string" }
+              - { label: "Location Line 2", name: "locationLine2", widget: "string" }
+              - { label: "Role Line 1", name: "roleLine1", widget: "string" }
+              - { label: "Role Line 2", name: "roleLine2", widget: "string" }
+              - { label: "Intro Headline", name: "introHeadline", widget: "text" }
+              - { label: "Intro Subtext", name: "introSubtext", widget: "text" }
+              - { label: "Work Headline", name: "workHeadline", widget: "string" }
+              - { label: "About Headline", name: "aboutHeadline", widget: "string" }
+              - { label: "About Tagline", name: "aboutTagline", widget: "string" }
+              - { label: "About Image", name: "aboutImage", widget: "image" }
+              - { label: "Contact Headline", name: "contactHeadline", widget: "string" }
+              - { label: "Resume URL", name: "resumeUrl", widget: "string" }
+              - { label: "WhatsApp URL", name: "whatsappUrl", widget: "string" }
+              - { label: "Version", name: "version", widget: "string" }
+              - { label: "Timezone", name: "timezone", widget: "string" }
+              - { label: "Timezone Label", name: "timezoneLabel", widget: "string" }
+              - label: "Services"
+                name: "services"
+                widget: "list"
+                fields:
+                  - { label: "Index", name: "index", widget: "string" }
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Description", name: "description", widget: "text" }
           - label: "Skills"
             name: "skills"
             widget: "object"
