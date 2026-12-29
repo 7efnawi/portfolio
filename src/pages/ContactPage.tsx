@@ -9,10 +9,12 @@ import {
   ArrowDownRight,
   ArrowUpRight,
   CheckCircle2,
+  AlertCircle,
   Copy,
   Check,
   MessageCircle,
   Mail,
+  Loader2,
 } from "lucide-react";
 
 interface FormState {
@@ -23,7 +25,8 @@ interface FormState {
   message: string;
 }
 
-type DeliveryChannel = "whatsapp" | "email";
+type DeliveryChannel = "email" | "whatsapp";
+type DeliveryStatus = "idle" | "sending" | "sent" | "error";
 
 const INITIAL_FORM: FormState = {
   name: "",
@@ -35,11 +38,13 @@ const INITIAL_FORM: FormState = {
 
 const ContactPage = () => {
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
+  const [honeypot, setHoneypot] = useState("");
   const [channel, setChannel] = useState<DeliveryChannel>("whatsapp");
+  const [status, setStatus] = useState<DeliveryStatus>("idle");
+  const [errorMessage, setErrorMessage] = useState("");
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>(
     {}
   );
-  const [submitted, setSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
   const { toast } = useToast();
 
@@ -53,6 +58,7 @@ const ContactPage = () => {
   const phoneInfo = portfolioData.contact.contactInfo.find(
     (c) => c.title.toLowerCase() === "phone"
   );
+  const targetEmail = emailInfo?.value || "7efnaw.ii@gmail.com";
 
   const buildMessageTemplate = (data: FormState) => {
     const lines = [
@@ -77,9 +83,7 @@ const ContactPage = () => {
     formattedMessage
   )}`;
 
-  const mailtoHref = `mailto:${
-    emailInfo?.value || "7efnaw.ii@gmail.com"
-  }?subject=${encodeURIComponent(
+  const mailtoHref = `mailto:${targetEmail}?subject=${encodeURIComponent(
     `Portfolio Inquiry from ${form.name.trim() || "Visitor"}${
       form.organization.trim() ? ` (${form.organization.trim()})` : ""
     }`
@@ -90,13 +94,118 @@ const ContactPage = () => {
     if (errors[field]) {
       setErrors((prev) => ({ ...prev, [field]: undefined }));
     }
-    if (submitted) setSubmitted(false);
+    if (status !== "idle") {
+      setStatus("idle");
+      setErrorMessage("");
+    }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const nextErrors: Partial<Record<keyof FormState, string>> = {};
+  const sendViaBackgroundEmail = async () => {
+    setStatus("sending");
+    setErrorMessage("");
 
+    // Honeypot bot guard
+    if (honeypot.trim().length > 0) {
+      setStatus("sent");
+      return;
+    }
+
+    const payload = {
+      name: form.name.trim(),
+      email: form.email.trim(),
+      organization: form.organization.trim(),
+      services: form.services.trim(),
+      message: form.message.trim(),
+      _honey: honeypot,
+    };
+
+    try {
+      // 1. Try our Vercel Edge endpoint (uses Resend automatically if RESEND_API_KEY is configured)
+      const apiRes = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      if (apiRes.ok) {
+        setStatus("sent");
+        toast({
+          title: "Email sent directly to Yousef!",
+          description: "Thanks for reaching out — I'll reply to you shortly.",
+        });
+        return;
+      }
+
+      // If API endpoint isn't configured (501) or running under vite dev (404), fall back silently to FormSubmit.co
+      if (apiRes.status !== 501 && apiRes.status !== 404) {
+        throw new Error("Primary email endpoint returned an error.");
+      }
+    } catch {
+      // Network/local dev error — proceed smoothly to FormSubmit.co fallback
+    }
+
+    try {
+      // 2. Zero-config silent background email via FormSubmit.co
+      const fsRes = await fetch(
+        `https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            name: payload.name,
+            email: payload.email,
+            organization: payload.organization || "N/A",
+            services: payload.services || "General Inquiry",
+            message: payload.message,
+            _subject: `Portfolio Inquiry from ${payload.name}${
+              payload.organization ? ` (${payload.organization})` : ""
+            }`,
+            _replyto: payload.email,
+            _template: "table",
+            _captcha: "false",
+          }),
+        }
+      );
+
+      const fsData = (await fsRes.json().catch(() => ({}))) as {
+        success?: string | boolean;
+        message?: string;
+      };
+
+      if (fsRes.ok && (fsData.success === true || fsData.success === "true")) {
+        setStatus("sent");
+        toast({
+          title: "Email sent directly to Yousef!",
+          description: "Thanks for reaching out — I'll reply to you shortly.",
+        });
+        return;
+      }
+
+      throw new Error(fsData.message || "Email service unavailable.");
+    } catch (err) {
+      setStatus("error");
+      setErrorMessage(
+        err instanceof Error
+          ? err.message
+          : "Could not deliver email automatically right now."
+      );
+      toast({
+        title: "Automatic email couldn't complete",
+        description:
+          "Use the instant WhatsApp or Email Client buttons right below.",
+        variant: "destructive",
+      });
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (status === "sending") return;
+
+    const nextErrors: Partial<Record<keyof FormState, string>> = {};
     if (!form.name.trim()) nextErrors.name = "Please enter your name.";
     if (!form.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
       nextErrors.email = "Please enter a valid email address.";
@@ -111,23 +220,26 @@ const ContactPage = () => {
       return;
     }
 
-    setSubmitted(true);
-
     if (channel === "whatsapp") {
+      setStatus("sent");
       window.open(whatsappHref, "_blank", "noopener,noreferrer");
       toast({
         title: "Opening WhatsApp chat!",
         description:
           "Your message template is pre-filled — just press Send in WhatsApp.",
       });
-    } else {
-      window.location.href = mailtoHref;
-      toast({
-        title: "Opening your email app!",
-        description:
-          "If it doesn't open, use the WhatsApp or Copy buttons below.",
-      });
+      return;
     }
+
+    await sendViaBackgroundEmail();
+  };
+
+  const handleReset = () => {
+    setForm(INITIAL_FORM);
+    setHoneypot("");
+    setStatus("idle");
+    setErrorMessage("");
+    setErrors({});
   };
 
   const handleCopy = async () => {
@@ -182,12 +294,27 @@ const ContactPage = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-20">
             {/* Left Form */}
             <form onSubmit={handleSubmit} noValidate className="lg:col-span-8">
+              {/* Hidden anti-spam honeypot */}
+              <input
+                type="text"
+                name="_honey"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="sr-only"
+              />
+
               {/* Preferred Delivery Channel Selector */}
               <div className="mb-10 flex flex-wrap items-center gap-3">
                 <span className="micro-label text-white mr-2">Send via</span>
                 <button
                   type="button"
-                  onClick={() => setChannel("whatsapp")}
+                  onClick={() => {
+                    setChannel("whatsapp");
+                    setStatus("idle");
+                  }}
                   aria-pressed={channel === "whatsapp"}
                   className={`inline-flex items-center gap-2 px-5 min-h-[44px] py-2.5 rounded-full text-sm border transition-colors duration-300 ${
                     channel === "whatsapp"
@@ -200,7 +327,10 @@ const ContactPage = () => {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setChannel("email")}
+                  onClick={() => {
+                    setChannel("email");
+                    setStatus("idle");
+                  }}
                   aria-pressed={channel === "email"}
                   className={`inline-flex items-center gap-2 px-5 min-h-[44px] py-2.5 rounded-full text-sm border transition-colors duration-300 ${
                     channel === "email"
@@ -209,7 +339,7 @@ const ContactPage = () => {
                   }`}
                 >
                   <Mail className="w-4 h-4" />
-                  <span>Email</span>
+                  <span>Email — Direct</span>
                 </button>
               </div>
 
@@ -317,14 +447,26 @@ const ContactPage = () => {
               {/* Bottom Divider + Overlapping Circular Blue Submit */}
               <div className="relative pt-14 pb-10 border-t border-white/15">
                 <div className="sm:absolute sm:right-[10%] sm:-top-[84px] flex justify-start">
-                  <RoundedButton type="submit" variant="round" theme="blue">
-                    Send it!
+                  <RoundedButton
+                    type="submit"
+                    variant="round"
+                    theme="blue"
+                    disabled={status === "sending"}
+                  >
+                    {status === "sending" ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <span>Sending...</span>
+                      </>
+                    ) : (
+                      "Send it!"
+                    )}
                   </RoundedButton>
                 </div>
               </div>
 
-              {/* Confirmation & Fallback Panel */}
-              {submitted && (
+              {/* Delivery Confirmation Panel */}
+              {status === "sent" && (
                 <motion.div
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -334,12 +476,14 @@ const ContactPage = () => {
                     <CheckCircle2 className="w-6 h-6 text-[#24C958] shrink-0 mt-0.5" />
                     <div>
                       <p className="text-lg font-normal text-white">
-                        {channel === "whatsapp"
-                          ? "WhatsApp opened with your message ready — just hit Send!"
-                          : "Email app triggered — or send instantly on WhatsApp below."}
+                        {channel === "email"
+                          ? "Email sent directly to Yousef!"
+                          : "WhatsApp opened with your message ready — just hit Send!"}
                       </p>
                       <p className="text-sm text-white/65 mt-1">
-                        If your browser blocked the popup, use the buttons below or copy the message.
+                        {channel === "email"
+                          ? `Delivered to ${targetEmail}. You can also follow up instantly on WhatsApp.`
+                          : "If your browser blocked the popup, use the buttons below or copy the message."}
                       </p>
                     </div>
                   </div>
@@ -347,6 +491,90 @@ const ContactPage = () => {
                   <pre className="p-4 rounded-xl bg-black/30 border border-white/10 text-xs sm:text-sm text-white/85 whitespace-pre-wrap font-mono leading-relaxed">
                     {formattedMessage}
                   </pre>
+
+                  <div className="flex flex-wrap gap-3">
+                    {channel === "email" ? (
+                      <>
+                        <RoundedButton
+                          variant="pill"
+                          theme="blue"
+                          size="sm"
+                          onClick={handleReset}
+                        >
+                          Send another message
+                        </RoundedButton>
+                        <RoundedButton
+                          variant="pill"
+                          theme="dark"
+                          size="sm"
+                          href={whatsappHref}
+                          external
+                        >
+                          <MessageCircle className="w-4 h-4" />
+                          <span>Also ping on WhatsApp</span>
+                          <ArrowUpRight className="w-4 h-4" />
+                        </RoundedButton>
+                      </>
+                    ) : (
+                      <>
+                        <RoundedButton
+                          variant="pill"
+                          theme="blue"
+                          size="sm"
+                          href={whatsappHref}
+                          external
+                        >
+                          <MessageCircle className="w-4 h-4" />
+                          <span>Open WhatsApp Chat</span>
+                          <ArrowUpRight className="w-4 h-4" />
+                        </RoundedButton>
+                        <RoundedButton
+                          variant="pill"
+                          theme="dark"
+                          size="sm"
+                          href={mailtoHref}
+                        >
+                          <Mail className="w-4 h-4" />
+                          <span>Open Email Client</span>
+                          <ArrowUpRight className="w-4 h-4" />
+                        </RoundedButton>
+                        <RoundedButton
+                          variant="pill"
+                          theme="dark"
+                          size="sm"
+                          onClick={handleCopy}
+                        >
+                          {copied ? (
+                            <Check className="w-4 h-4 text-[#24C958]" />
+                          ) : (
+                            <Copy className="w-4 h-4" />
+                          )}
+                          <span>{copied ? "Copied!" : "Copy Message"}</span>
+                        </RoundedButton>
+                      </>
+                    )}
+                  </div>
+                </motion.div>
+              )}
+
+              {/* Error Fallback Panel */}
+              {status === "error" && (
+                <motion.div
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="mt-6 p-6 md:p-8 rounded-2xl border border-[#ff6b6b]/40 bg-[#ff6b6b]/10 space-y-5"
+                >
+                  <div className="flex items-start gap-3">
+                    <AlertCircle className="w-6 h-6 text-[#ff6b6b] shrink-0 mt-0.5" />
+                    <div>
+                      <p className="text-lg font-normal text-white">
+                        Couldn&apos;t send email automatically
+                      </p>
+                      <p className="text-sm text-white/75 mt-1">
+                        {errorMessage} You can send your exact message below in one click:
+                      </p>
+                    </div>
+                  </div>
 
                   <div className="flex flex-wrap gap-3">
                     <RoundedButton
@@ -357,7 +585,7 @@ const ContactPage = () => {
                       external
                     >
                       <MessageCircle className="w-4 h-4" />
-                      <span>Open WhatsApp Chat</span>
+                      <span>Send via WhatsApp</span>
                       <ArrowUpRight className="w-4 h-4" />
                     </RoundedButton>
                     <RoundedButton
