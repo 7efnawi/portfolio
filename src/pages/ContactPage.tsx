@@ -169,7 +169,7 @@ const ContactPage = () => {
               <img
                 src={safeAssetUrl(portfolioData.hero.image)}
                 alt={portfolioData.name}
-                className="w-16 h-16 md:w-20 md:h-20 rounded-full object-cover object-top"
+                className="w-16 h-16 md:w-20 md:h-20 rounded-full object-cover object-[center_22%]"
               />
               <ArrowDownRight
                 aria-hidden="true"
@@ -189,7 +189,7 @@ const ContactPage = () => {
                   type="button"
                   onClick={() => setChannel("whatsapp")}
                   aria-pressed={channel === "whatsapp"}
-                  className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm border transition-colors duration-300 ${
+                  className={`inline-flex items-center gap-2 px-5 min-h-[44px] py-2.5 rounded-full text-sm border transition-colors duration-300 ${
                     channel === "whatsapp"
                       ? "bg-[#455CE9] border-[#455CE9] text-white"
                       : "bg-transparent border-white/20 text-white/75 hover:border-white/50 hover:text-white"
@@ -202,7 +202,7 @@ const ContactPage = () => {
                   type="button"
                   onClick={() => setChannel("email")}
                   aria-pressed={channel === "email"}
-                  className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm border transition-colors duration-300 ${
+                  className={`inline-flex items-center gap-2 px-5 min-h-[44px] py-2.5 rounded-full text-sm border transition-colors duration-300 ${
                     channel === "email"
                       ? "bg-[#455CE9] border-[#455CE9] text-white"
                       : "bg-transparent border-white/20 text-white/75 hover:border-white/50 hover:text-white"
@@ -273,7 +273,7 @@ const ContactPage = () => {
                         value={value}
                         onChange={(e) => handleChange(item.field, e.target.value)}
                         placeholder={item.placeholder}
-                        className="w-full bg-transparent text-white text-base md:text-lg placeholder:text-white/30 focus:outline-none py-1"
+                        className="w-full bg-transparent text-white text-base md:text-lg placeholder:text-white/30 focus:outline-none min-h-[44px] py-2.5"
                       />
                       {error && (
                         <p className="mt-2 text-sm text-[#ff6b6b]">{error}</p>
@@ -303,7 +303,7 @@ const ContactPage = () => {
                     rows={4}
                     value={form.message}
                     onChange={(e) => handleChange("message", e.target.value)}
-                    placeholder="Hello Yousef, can you help me with ... *"
+                    placeholder="Hello Yousef, I'd love to discuss ... *"
                     className="w-full bg-transparent text-white text-base md:text-lg placeholder:text-white/30 focus:outline-none resize-none py-1"
                   />
                   {errors.message && (
@@ -392,11 +392,11 @@ const ContactPage = () => {
             <aside className="lg:col-span-4 space-y-12 lg:pt-8">
               <div>
                 <p className="micro-label text-white mb-4">Contact details</p>
-                <div className="flex flex-col items-start gap-2.5 text-base">
+                <div className="flex flex-col items-start gap-1 text-base">
                   {emailInfo && (
                     <a
                       href={emailInfo.link}
-                      className="editorial-link text-white"
+                      className="editorial-link text-white min-h-[44px] py-1.5"
                     >
                       {emailInfo.value}
                     </a>
@@ -404,7 +404,7 @@ const ContactPage = () => {
                   {phoneInfo && (
                     <a
                       href={phoneInfo.link}
-                      className="editorial-link text-white"
+                      className="editorial-link text-white min-h-[44px] py-1.5"
                     >
                       {phoneInfo.value}
                     </a>
@@ -413,7 +413,7 @@ const ContactPage = () => {
                     href={portfolioData.editorial.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="editorial-link text-white gap-1"
+                    className="editorial-link text-white gap-1 min-h-[44px] py-1.5"
                   >
                     <span>Chat on WhatsApp</span>
                     <ArrowUpRight className="w-4 h-4" />
@@ -435,14 +435,14 @@ const ContactPage = () => {
 
               <div>
                 <p className="micro-label text-white mb-4">Socials</p>
-                <div className="flex flex-col items-start gap-2.5 text-base">
+                <div className="flex flex-col items-start gap-1 text-base">
                   {portfolioData.contact.socialLinks.map((social) => (
                     <a
                       key={social.platform}
                       href={social.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="editorial-link text-white"
+                      className="editorial-link text-white min-h-[44px] py-1.5"
                     >
                       {social.platform}
                     </a>

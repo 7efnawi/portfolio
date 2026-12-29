@@ -73,7 +73,7 @@
       },
       {
         "name": "dbt",
-        "iconUrl": "https://cdn.simpleicons.org/dbt/FF694B"
+        "iconUrl": "/images/logos/dbt.svg"
       },
       {
         "name": "Apache Airflow",
@@ -81,11 +81,11 @@
       },
       {
         "name": "Delta Lake",
-        "iconUrl": "https://cdn.simpleicons.org/deltalake/00ADD8"
+        "iconUrl": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2300ADD8' d='M12 3L2 20h20L12 3zm0 4.4L18.4 18H5.6L12 7.4z'/%3E%3C/svg%3E"
       },
       {
         "name": "Databricks",
-        "iconUrl": "https://cdn.simpleicons.org/databricks/FF3621"
+        "iconUrl": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23FF3621' d='M12 2L2 7.5 12 13l8.1-4.5v2.4L12 15.4 2 9.9v2.6L12 18l8.1-4.5v2.4L12 20.4 2 14.9v2.6L12 23l10-5.5v-2.6l-1.9-1 1.9-1.1v-2.6l-1.9-1L22 8.1V5.5L12 2z'/%3E%3C/svg%3E"
       },
       {
         "name": "Azure",
@@ -97,11 +97,11 @@
       },
       {
         "name": "DuckDB",
-        "iconUrl": "https://cdn.simpleicons.org/duckdb/1C1D20"
+        "iconUrl": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%23FFF000' stroke='%231C1D20' stroke-width='1.5'/%3E%3Ccircle cx='9.5' cy='12' r='3.5' fill='%231C1D20'/%3E%3Crect x='14.5' y='10.5' width='4' height='3' rx='1.5' fill='%231C1D20'/%3E%3C/svg%3E"
       },
       {
         "name": "Snowflake",
-        "iconUrl": "https://cdn.simpleicons.org/snowflake/29B5E8"
+        "iconUrl": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2329B5E8' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07M12 5l2.2-1.8M12 5L9.8 3.2M12 19l2.2 1.8M12 19l-2.2 1.8M5 12l-1.8-2.2M5 12l-1.8 2.2M19 12l1.8-2.2M19 12l1.8 2.2'/%3E%3C/svg%3E"
       },
       {
         "name": "Power BI",

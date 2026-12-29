@@ -63,7 +63,7 @@ export const FloatingMenu = () => {
           opacity: showButton || isMenuOpen ? 1 : 0,
         }}
         transition={{ duration: 0.35, ease: [0.7, 0, 0.3, 1] }}
-        className={`fixed top-5 right-5 md:top-8 md:right-8 z-50 ${
+        className={`fixed top-4 right-4 md:top-7 md:right-7 z-50 ${
           showButton || isMenuOpen ? "pointer-events-auto" : "pointer-events-none"
         }`}
       >
@@ -73,7 +73,7 @@ export const FloatingMenu = () => {
             onClick={toggleMenu}
             aria-label={isMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={isMenuOpen}
-            className={`group relative w-16 h-16 md:w-[74px] md:h-[74px] rounded-full flex items-center justify-center overflow-hidden border transition-colors duration-300 ${
+            className={`group relative w-14 h-14 md:w-[70px] md:h-[70px] rounded-full flex items-center justify-center overflow-hidden border transition-colors duration-300 ${
               isMenuOpen
                 ? "bg-[#455CE9] border-[#455CE9]"
                 : "bg-[#1C1D20] border-white/15 hover:bg-[#455CE9] hover:border-[#455CE9]"

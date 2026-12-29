@@ -19,8 +19,8 @@ export const HomeHero = () => {
     offset: ["start start", "end start"],
   });
 
-  const portraitY = useTransform(scrollYProgress, [0, 1], ["0%", "14%"]);
-  const roleY = useTransform(scrollYProgress, [0, 1], ["0%", "-18%"]);
+  const portraitY = useTransform(scrollYProgress, [0, 1], ["0%", "12%"]);
+  const roleY = useTransform(scrollYProgress, [0, 1], ["0%", "-14%"]);
 
   // Scroll-velocity-reactive horizontal marquee for giant hero name
   const baseX = useMotionValue(0);
@@ -60,14 +60,14 @@ export const HomeHero = () => {
   return (
     <section
       ref={heroRef}
-      className="relative w-full min-h-[100svh] lg:min-h-[108vh] bg-[#999D9E] text-white overflow-hidden flex flex-col justify-end"
+      className="relative w-full min-h-[100svh] lg:min-h-[104vh] max-h-[1150px] bg-[#999D9E] text-white overflow-hidden flex flex-col justify-end"
     >
       {/* Centered Studio Cutout Portrait seamlessly matched to #999D9E */}
       <motion.div
         style={{ y: portraitY }}
         className="pointer-events-none absolute inset-0 flex items-end justify-center z-0"
       >
-        <div className="relative h-[90%] sm:h-[96%] md:h-[100%] aspect-[3/4] max-w-[100vw]">
+        <div className="relative h-[70%] sm:h-[78%] md:h-[82%] lg:h-[90%] xl:h-[98%] aspect-[3/4] max-w-[92vw] md:max-w-[62vw] lg:max-w-[48vw] xl:max-w-[54vw]">
           <img
             src={safeAssetUrl(
               portfolioData.editorial.heroCutoutImage || portfolioData.hero.image
@@ -84,21 +84,21 @@ export const HomeHero = () => {
           />
           {/* Subtle bottom fade for crisp white marquee legibility */}
           <div
-            className="absolute inset-x-0 bottom-0 h-[28%]"
+            className="absolute inset-x-0 bottom-0 h-[30%]"
             style={{
               background:
-                "linear-gradient(to top, rgba(153,157,158,0.42) 0%, rgba(153,157,158,0) 100%)",
+                "linear-gradient(to top, rgba(153,157,158,0.68) 0%, rgba(153,157,158,0) 100%)",
             }}
           />
         </div>
       </motion.div>
 
-      {/* Left Location Pill Hanger (Desktop / Tablet) */}
+      {/* Left Location Pill Hanger (Laptop / Desktop lg+ only to avoid tablet shoulder overlap) */}
       <motion.div
         initial={{ x: -120, opacity: 0 }}
         animate={{ x: 0, opacity: 1 }}
         transition={{ duration: 0.9, delay: 0.25, ease: [0.76, 0, 0.24, 1] }}
-        className="hidden md:flex items-center gap-6 absolute left-0 top-[44%] -translate-y-1/2 z-20 bg-[#1C1D20] text-white rounded-r-full pl-8 lg:pl-10 pr-3.5 py-3.5 shadow-xl"
+        className="hidden lg:flex items-center gap-6 absolute left-0 top-[44%] -translate-y-1/2 z-20 bg-[#1C1D20] text-white rounded-r-full pl-8 xl:pl-10 pr-3.5 py-3.5 shadow-xl"
       >
         <div className="text-[0.9rem] leading-[1.3] font-normal">
           <p className="text-white/95">{locationLine1}</p>
@@ -115,25 +115,25 @@ export const HomeHero = () => {
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.85, delay: 0.35, ease: [0.76, 0, 0.24, 1] }}
-        className="absolute left-6 sm:left-auto sm:right-[var(--container-padding)] top-[22%] sm:top-[38%] md:top-[44%] -translate-y-1/2 z-20 max-w-xs"
+        className="absolute left-5 top-[15%] md:left-auto md:right-[var(--container-padding)] md:top-[16%] lg:top-[44%] lg:-translate-y-1/2 z-20 max-w-xs"
       >
         <ArrowDownRight
           aria-hidden="true"
-          className="w-6 h-6 md:w-7 md:h-7 text-white mb-6 md:mb-10 stroke-[1.5]"
+          className="w-6 h-6 md:w-7 md:h-7 text-white mb-4 md:mb-6 lg:mb-10 stroke-[1.5]"
         />
-        <p className="text-[1.45rem] sm:text-[1.7rem] lg:text-[2.15rem] leading-[1.28] font-normal tracking-[-0.015em] drop-shadow-sm">
+        <p className="text-[1.45rem] sm:text-[1.65rem] md:text-[1.85rem] lg:text-[2.15rem] leading-[1.28] font-normal tracking-[-0.015em] drop-shadow-sm">
           {roleLine1}
           <br />
           {roleLine2}
         </p>
-        <p className="md:hidden mt-3 inline-flex items-center gap-2 text-xs uppercase tracking-[0.08em] text-white/90 bg-[#1C1D20]/80 px-3 py-1.5 rounded-full">
+        <p className="lg:hidden mt-3 inline-flex items-center gap-2 text-xs uppercase tracking-[0.08em] text-white/95 bg-[#1C1D20]/85 px-3 py-1.5 rounded-full">
           <WireframeGlobe size={14} strokeColor="#FFFFFF" />
           <span>{locationLine2}</span>
         </p>
       </motion.div>
 
       {/* Bottom Giant Scroll-Velocity Marquee Name */}
-      <div className="relative z-20 w-full overflow-hidden pb-[6vh] md:pb-[5vh] select-none">
+      <div className="relative z-20 w-full overflow-hidden pb-[5vh] md:pb-[4.5vh] select-none">
         <motion.div
           style={{ x: marqueeX }}
           className="flex w-max whitespace-nowrap will-change-transform"
@@ -142,8 +142,8 @@ export const HomeHero = () => {
             <h1
               key={copy}
               aria-hidden={copy > 0 ? "true" : undefined}
-              className="text-[clamp(4.2rem,14.2vw,13.5rem)] leading-[0.95] font-normal tracking-[-0.025em] text-white pr-[0.28em]"
-              style={{ textShadow: "0 2px 24px rgba(0,0,0,0.08)" }}
+              className="text-[clamp(3.5rem,12.8vw,13rem)] leading-[0.95] font-normal tracking-[-0.025em] text-white pr-[0.28em]"
+              style={{ textShadow: "0 4px 28px rgba(28,29,32,0.16)" }}
             >
               {fullName} —
             </h1>

@@ -7,7 +7,8 @@ interface CurvedFooterDividerProps {
 }
 
 /**
- * Scroll-linked convex dome transitioning smoothly from a light section into the dark footer.
+ * Scroll-linked edge-to-edge SVG dome transitioning seamlessly into the dark footer
+ * with zero corner gaps across all screen widths (320px to 4K+).
  */
 export const CurvedFooterDivider = ({
   bgColor = "#FFFFFF",
@@ -19,26 +20,26 @@ export const CurvedFooterDivider = ({
     offset: ["start end", "end start"],
   });
 
-  const height = useTransform(scrollYProgress, [0, 0.9], [96, 0]);
+  const height = useTransform(scrollYProgress, [0, 0.9], [84, 0]);
 
   return (
     <div
       ref={containerRef}
       style={{ backgroundColor: footerBgColor }}
-      className="relative w-full overflow-x-clip z-10 pointer-events-none"
+      className="relative -mt-px w-full overflow-hidden z-10 pointer-events-none leading-none"
       aria-hidden="true"
     >
-      <motion.div
-        style={{ height }}
-        className="relative w-full overflow-hidden"
-      >
-        <div
-          style={{
-            backgroundColor: bgColor,
-            boxShadow: "0 60px 50px rgba(0, 0, 0, 0.55)",
-          }}
-          className="absolute -left-[15%] w-[130%] h-[850%] bottom-0 rounded-b-[50%]"
-        />
+      <motion.div style={{ height }} className="relative w-full">
+        <svg
+          viewBox="0 0 1440 120"
+          preserveAspectRatio="none"
+          className="block w-full h-full"
+        >
+          <path
+            d="M0,0 L1440,0 L1440,10 Q720,120 0,10 Z"
+            fill={bgColor}
+          />
+        </svg>
       </motion.div>
     </div>
   );

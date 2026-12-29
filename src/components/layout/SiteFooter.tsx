@@ -41,13 +41,22 @@ function useLocalTime(timezone: string) {
 export const SiteFooter = ({ compact = false }: SiteFooterProps) => {
   const footerRef = useRef<HTMLElement>(null);
   const localTime = useLocalTime(portfolioData.editorial.timezone);
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: footerRef,
     offset: ["start end", "end end"],
   });
 
-  const buttonX = useTransform(scrollYProgress, [0, 1], [-40, 0]);
+  const buttonX = useTransform(scrollYProgress, [0, 1], [-30, 0]);
   const arrowRotate = useTransform(scrollYProgress, [0, 1], [15, 0]);
 
   const emailInfo = portfolioData.contact.contactInfo.find(
@@ -65,19 +74,19 @@ export const SiteFooter = ({ compact = false }: SiteFooterProps) => {
       {!compact && (
         <div className="editorial-container pt-[clamp(4.5rem,11vh,8.5rem)] pb-16">
           {/* Headline Row */}
-          <div className="flex items-end justify-between gap-6 mb-14 md:mb-20">
+          <div className="flex items-end justify-between gap-6 mb-12 md:mb-16 lg:mb-20">
             <div>
               <div className="flex items-center gap-4 md:gap-6">
                 <img
                   src={safeAssetUrl(portfolioData.hero.image)}
                   alt={portfolioData.name}
-                  className="w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full object-cover object-top shrink-0"
+                  className="w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full object-cover object-[center_22%] shrink-0"
                 />
-                <h2 className="text-[clamp(2.5rem,6.4vw,6.25rem)] font-normal leading-[1.05] tracking-[-0.025em]">
+                <h2 className="text-[clamp(2.4rem,6.2vw,6rem)] font-normal leading-[1.05] tracking-[-0.025em]">
                   Let&apos;s work
                 </h2>
               </div>
-              <h2 className="text-[clamp(2.5rem,6.4vw,6.25rem)] font-normal leading-[1.05] tracking-[-0.025em]">
+              <h2 className="text-[clamp(2.4rem,6.2vw,6rem)] font-normal leading-[1.05] tracking-[-0.025em]">
                 together
               </h2>
             </div>
@@ -92,25 +101,26 @@ export const SiteFooter = ({ compact = false }: SiteFooterProps) => {
           </div>
 
           {/* Hairline Divider + Overlapping Blue Circular CTA */}
-          <div className="relative py-8 md:py-10">
+          <div className="relative my-10 md:my-12 lg:my-8 py-6">
             <div className="editorial-stripe-light" />
             <motion.div
-              style={{ x: buttonX }}
-              className="absolute right-[6%] md:right-[14%] top-1/2 -translate-y-1/2 z-10"
+              style={isDesktop ? { x: buttonX } : undefined}
+              className="absolute right-2 sm:right-[6%] md:right-[8%] lg:right-[14%] top-1/2 -translate-y-1/2 z-10"
             >
               <RoundedButton
                 variant="round"
                 theme="blue"
                 to="/contact"
                 label="Contact"
+                className="!w-32 !h-32 sm:!w-36 sm:!h-36 md:!w-40 md:!h-40 lg:!w-44 lg:!h-44 !text-sm sm:!text-[0.95rem]"
               >
                 Get in touch
               </RoundedButton>
             </motion.div>
           </div>
 
-          {/* Contact Pills Row */}
-          <div className="flex flex-wrap items-center gap-4 pt-16 sm:pt-14">
+          {/* Contact Pills Row — ample top padding guarantees zero overlap at 375px & 768px */}
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-20 sm:pt-24 md:pt-28 lg:pt-16">
             {emailInfo && (
               <RoundedButton
                 variant="pill"
@@ -161,14 +171,14 @@ export const SiteFooter = ({ compact = false }: SiteFooterProps) => {
 
         <div>
           <p className="micro-label text-white mb-2">Socials</p>
-          <div className="flex flex-wrap gap-x-6 gap-y-2">
+          <div className="flex flex-wrap gap-x-5 gap-y-1">
             {portfolioData.contact.socialLinks.map((social) => (
               <Magnetic key={social.platform} strength={0.2}>
                 <a
                   href={social.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="editorial-link text-sm text-white/95 font-normal"
+                  className="editorial-link text-sm text-white/95 font-normal min-h-[44px] py-2 inline-flex items-center"
                 >
                   {social.platform}
                 </a>

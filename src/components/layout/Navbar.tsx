@@ -39,7 +39,7 @@ export const Navbar = ({ theme = "light" }: NavbarProps) => {
         <TransitionLink
           to="/"
           label="Home"
-          className="group inline-flex items-center gap-1.5 text-[0.95rem] font-normal tracking-[-0.01em] py-1"
+          className="group inline-flex items-center gap-1.5 text-[0.95rem] font-normal tracking-[-0.01em] min-h-[44px] py-1"
         >
           <span className="inline-block transition-transform duration-500 ease-[cubic-bezier(0.7,0,0.3,1)] group-hover:rotate-[360deg]">
             ©
@@ -91,7 +91,7 @@ export const Navbar = ({ theme = "light" }: NavbarProps) => {
         type="button"
         onClick={toggleMenu}
         aria-label="Open navigation menu"
-        className="sm:hidden inline-flex items-center gap-2 text-[0.95rem] font-normal py-1"
+        className="sm:hidden inline-flex items-center gap-2 text-[0.95rem] font-normal min-h-[44px] px-2 -mr-2"
       >
         <span className={`w-1.5 h-1.5 rounded-full ${dotColor}`} />
         <span>Menu</span>

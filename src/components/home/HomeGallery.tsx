@@ -32,9 +32,10 @@ export const HomeGallery = () => {
       aria-label="Selected project previews"
       className="hidden sm:flex flex-col gap-6 md:gap-8 pt-6 pb-20 bg-white overflow-x-clip"
     >
+      <div className="w-full max-w-[2200px] mx-auto flex flex-col gap-6 md:gap-8">
       <motion.div
         style={{ x: x1 }}
-        className="flex gap-6 md:gap-8 w-[114vw] -ml-[7vw] will-change-transform"
+        className="flex gap-6 md:gap-8 w-[114%] -ml-[7%] will-change-transform"
       >
         {row1.map((project, idx) => (
           <TransitionLink
@@ -56,7 +57,7 @@ export const HomeGallery = () => {
 
       <motion.div
         style={{ x: x2 }}
-        className="flex gap-6 md:gap-8 w-[114vw] -ml-[7vw] will-change-transform"
+        className="flex gap-6 md:gap-8 w-[114%] -ml-[7%] will-change-transform"
       >
         {row2.map((project, idx) => (
           <TransitionLink
@@ -75,6 +76,7 @@ export const HomeGallery = () => {
           </TransitionLink>
         ))}
       </motion.div>
+      </div>
     </section>
   );
 };

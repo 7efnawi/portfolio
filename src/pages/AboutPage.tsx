@@ -47,18 +47,21 @@ const AboutPage = () => {
           </motion.h1>
 
           {/* Signature Divider + Floating Blue Globe Orb */}
-          <div ref={globeRef} className="relative my-16 md:my-24">
+          <div
+            ref={globeRef}
+            className="relative z-20 my-20 sm:my-24 md:my-28 lg:my-32"
+          >
             <div className="editorial-stripe" />
             <motion.div
               style={{ rotate: globeRotate }}
-              className="absolute right-[6%] md:right-[14%] top-1/2 -translate-y-1/2 w-28 h-28 md:w-40 md:h-40 rounded-full bg-[#455CE9] flex items-center justify-center shadow-lg"
+              className="absolute right-4 sm:right-[8%] lg:right-[14%] top-1/2 -translate-y-1/2 w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 lg:w-40 lg:h-40 rounded-full bg-[#455CE9] flex items-center justify-center shadow-lg"
             >
-              <WireframeGlobe size={52} strokeColor="#FFFFFF" />
+              <WireframeGlobe size={46} strokeColor="#FFFFFF" />
             </motion.div>
           </div>
 
           {/* 2-Column Bio + Parallax Portrait */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start mb-[clamp(5rem,12vh,9rem)]">
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start mb-[clamp(5rem,12vh,9rem)]">
             <div className="lg:col-span-5 flex flex-col justify-between gap-8 lg:pt-6">
               <div>
                 <ArrowRight
@@ -87,7 +90,7 @@ const AboutPage = () => {
 
             <div
               ref={portraitRef}
-              className="lg:col-span-7 aspect-[4/5] w-full overflow-hidden bg-[#E9EAEB]"
+              className="lg:col-span-7 aspect-[4/5] max-h-[75vh] lg:max-h-none w-full overflow-hidden bg-[#E9EAEB]"
             >
               <motion.img
                 style={{ y: portraitY, scale: 1.12 }}
@@ -250,7 +253,10 @@ const AboutPage = () => {
                       src={skill.iconUrl}
                       alt=""
                       loading="lazy"
-                      className={`w-4 h-4 object-contain ${
+                      onError={(e) => {
+                        e.currentTarget.style.display = "none";
+                      }}
+                      className={`h-4 w-auto max-w-[20px] object-contain ${
                         skill.name.toLowerCase() === "github" ? "invert" : ""
                       }`}
                     />
