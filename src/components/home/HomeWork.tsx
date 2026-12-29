@@ -8,7 +8,7 @@ import { TransitionLink } from "@/components/motion/TransitionContext";
 import { RoundedButton } from "@/components/motion/RoundedButton";
 import { WorkPreviewModal } from "@/components/work/WorkPreviewModal";
 
-const FEATURED_INDICES = [0, 1, 2, 4];
+const FEATURED_INDICES = [0, 1, 2, 3];
 const TILE_BG = ["#E3E5E7", "#212428", "#D4D2CF", "#E9EAEB"];
 
 export const HomeWork = () => {

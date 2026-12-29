@@ -1,11 +1,19 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { motion } from "framer-motion";
 import { portfolioData, safeAssetUrl } from "@/lib/portfolio-data";
 import { Navbar } from "@/components/layout/Navbar";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { RoundedButton } from "@/components/motion/RoundedButton";
 import { useToast } from "@/hooks/use-toast";
-import { ArrowDownRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  CheckCircle2,
+  Copy,
+  Check,
+  MessageCircle,
+  Mail,
+} from "lucide-react";
 
 interface FormState {
   name: string;
@@ -14,6 +22,8 @@ interface FormState {
   services: string;
   message: string;
 }
+
+type DeliveryChannel = "whatsapp" | "email";
 
 const INITIAL_FORM: FormState = {
   name: "",
@@ -25,11 +35,17 @@ const INITIAL_FORM: FormState = {
 
 const ContactPage = () => {
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
+  const [channel, setChannel] = useState<DeliveryChannel>("whatsapp");
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>(
     {}
   );
   const [submitted, setSubmitted] = useState(false);
+  const [copied, setCopied] = useState(false);
   const { toast } = useToast();
+
+  const nameRef = useRef<HTMLInputElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
+  const messageRef = useRef<HTMLTextAreaElement>(null);
 
   const emailInfo = portfolioData.contact.contactInfo.find(
     (c) => c.title.toLowerCase() === "email"
@@ -38,11 +54,43 @@ const ContactPage = () => {
     (c) => c.title.toLowerCase() === "phone"
   );
 
+  const buildMessageTemplate = (data: FormState) => {
+    const lines = [
+      `Hello Yousef,`,
+      ``,
+      `My name is ${data.name.trim()}.`,
+      `Email: ${data.email.trim()}`,
+    ];
+    if (data.organization.trim()) {
+      lines.push(`Organization: ${data.organization.trim()}`);
+    }
+    if (data.services.trim()) {
+      lines.push(`Interested in: ${data.services.trim()}`);
+    }
+    lines.push(``, `Message:`, data.message.trim());
+    return lines.join("\n");
+  };
+
+  const formattedMessage = buildMessageTemplate(form);
+
+  const whatsappHref = `https://wa.me/201017906167?text=${encodeURIComponent(
+    formattedMessage
+  )}`;
+
+  const mailtoHref = `mailto:${
+    emailInfo?.value || "7efnaw.ii@gmail.com"
+  }?subject=${encodeURIComponent(
+    `Portfolio Inquiry from ${form.name.trim() || "Visitor"}${
+      form.organization.trim() ? ` (${form.organization.trim()})` : ""
+    }`
+  )}&body=${encodeURIComponent(formattedMessage)}`;
+
   const handleChange = (field: keyof FormState, value: string) => {
     setForm((prev) => ({ ...prev, [field]: value }));
     if (errors[field]) {
       setErrors((prev) => ({ ...prev, [field]: undefined }));
     }
+    if (submitted) setSubmitted(false);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -57,25 +105,48 @@ const ContactPage = () => {
 
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
+      if (nextErrors.name) nameRef.current?.focus();
+      else if (nextErrors.email) emailRef.current?.focus();
+      else if (nextErrors.message) messageRef.current?.focus();
       return;
     }
 
     setSubmitted(true);
-    toast({
-      title: "Message ready to send!",
-      description: "Choose Email or WhatsApp below to deliver it instantly.",
-    });
+
+    if (channel === "whatsapp") {
+      window.open(whatsappHref, "_blank", "noopener,noreferrer");
+      toast({
+        title: "Opening WhatsApp chat!",
+        description:
+          "Your message template is pre-filled — just press Send in WhatsApp.",
+      });
+    } else {
+      window.location.href = mailtoHref;
+      toast({
+        title: "Opening your email app!",
+        description:
+          "If it doesn't open, use the WhatsApp or Copy buttons below.",
+      });
+    }
   };
 
-  const mailtoHref = `mailto:${emailInfo?.value || "7efnaw.ii@gmail.com"}?subject=${encodeURIComponent(
-    `Portfolio Inquiry from ${form.name || "Visitor"}`
-  )}&body=${encodeURIComponent(
-    `Name: ${form.name}\nEmail: ${form.email}\nOrganization: ${form.organization || "N/A"}\nServices: ${form.services || "N/A"}\n\n${form.message}`
-  )}`;
-
-  const whatsappHref = `https://wa.me/201017906167?text=${encodeURIComponent(
-    `Hello Yousef! I'm ${form.name} (${form.email}).\n${form.services ? `Interested in: ${form.services}\n` : ""}\n${form.message}`
-  )}`;
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(formattedMessage);
+      setCopied(true);
+      toast({
+        title: "Message copied!",
+        description: "Paste it anywhere to send to Yousef.",
+      });
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      toast({
+        title: "Could not copy automatically",
+        description: "Please select and copy the message text below.",
+        variant: "destructive",
+      });
+    }
+  };
 
   return (
     <div className="min-h-screen bg-[#1C1D20] text-white relative">
@@ -110,11 +181,38 @@ const ContactPage = () => {
           {/* 2-Column Form + Contact Details */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-20">
             {/* Left Form */}
-            <form
-              onSubmit={handleSubmit}
-              noValidate
-              className="lg:col-span-8"
-            >
+            <form onSubmit={handleSubmit} noValidate className="lg:col-span-8">
+              {/* Preferred Delivery Channel Selector */}
+              <div className="mb-10 flex flex-wrap items-center gap-3">
+                <span className="micro-label text-white mr-2">Send via</span>
+                <button
+                  type="button"
+                  onClick={() => setChannel("whatsapp")}
+                  aria-pressed={channel === "whatsapp"}
+                  className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm border transition-colors duration-300 ${
+                    channel === "whatsapp"
+                      ? "bg-[#455CE9] border-[#455CE9] text-white"
+                      : "bg-transparent border-white/20 text-white/75 hover:border-white/50 hover:text-white"
+                  }`}
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  <span>WhatsApp — Instant</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setChannel("email")}
+                  aria-pressed={channel === "email"}
+                  className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm border transition-colors duration-300 ${
+                    channel === "email"
+                      ? "bg-[#455CE9] border-[#455CE9] text-white"
+                      : "bg-transparent border-white/20 text-white/75 hover:border-white/50 hover:text-white"
+                  }`}
+                >
+                  <Mail className="w-4 h-4" />
+                  <span>Email</span>
+                </button>
+              </div>
+
               {[
                 {
                   index: "01",
@@ -122,6 +220,7 @@ const ContactPage = () => {
                   label: "What's your name?",
                   placeholder: "Ahmed Hassan *",
                   type: "text",
+                  ref: nameRef,
                 },
                 {
                   index: "02",
@@ -129,6 +228,7 @@ const ContactPage = () => {
                   label: "What's your email?",
                   placeholder: "ahmed@company.com *",
                   type: "email",
+                  ref: emailRef,
                 },
                 {
                   index: "03",
@@ -136,13 +236,15 @@ const ContactPage = () => {
                   label: "What's the name of your organization?",
                   placeholder: "Company or team name",
                   type: "text",
+                  ref: undefined,
                 },
                 {
                   index: "04",
                   field: "services" as const,
                   label: "What services are you looking for?",
-                  placeholder: "ETL Pipelines, SQL Modeling, Power BI...",
+                  placeholder: "ETL Pipelines, PySpark, dbt, Power BI...",
                   type: "text",
+                  ref: undefined,
                 },
               ].map((item) => {
                 const value = form[item.field];
@@ -165,6 +267,7 @@ const ContactPage = () => {
                         {item.label}
                       </label>
                       <input
+                        ref={item.ref}
                         id={`contact-${item.field}`}
                         type={item.type}
                         value={value}
@@ -195,6 +298,7 @@ const ContactPage = () => {
                     Your message
                   </label>
                   <textarea
+                    ref={messageRef}
                     id="contact-message"
                     rows={4}
                     value={form.message}
@@ -213,17 +317,13 @@ const ContactPage = () => {
               {/* Bottom Divider + Overlapping Circular Blue Submit */}
               <div className="relative pt-14 pb-10 border-t border-white/15">
                 <div className="sm:absolute sm:right-[10%] sm:-top-[84px] flex justify-start">
-                  <RoundedButton
-                    type="submit"
-                    variant="round"
-                    theme="blue"
-                  >
+                  <RoundedButton type="submit" variant="round" theme="blue">
                     Send it!
                   </RoundedButton>
                 </div>
               </div>
 
-              {/* Instant Delivery Panel after validation */}
+              {/* Confirmation & Fallback Panel */}
               {submitted && (
                 <motion.div
                   initial={{ opacity: 0, y: 12 }}
@@ -234,32 +334,54 @@ const ContactPage = () => {
                     <CheckCircle2 className="w-6 h-6 text-[#24C958] shrink-0 mt-0.5" />
                     <div>
                       <p className="text-lg font-normal text-white">
-                        Thanks, {form.name}! Your message is pre-filled and ready.
+                        {channel === "whatsapp"
+                          ? "WhatsApp opened with your message ready — just hit Send!"
+                          : "Email app triggered — or send instantly on WhatsApp below."}
                       </p>
                       <p className="text-sm text-white/65 mt-1">
-                        Send it directly via your preferred channel with zero delay:
+                        If your browser blocked the popup, use the buttons below or copy the message.
                       </p>
                     </div>
                   </div>
+
+                  <pre className="p-4 rounded-xl bg-black/30 border border-white/10 text-xs sm:text-sm text-white/85 whitespace-pre-wrap font-mono leading-relaxed">
+                    {formattedMessage}
+                  </pre>
+
                   <div className="flex flex-wrap gap-3">
                     <RoundedButton
                       variant="pill"
                       theme="blue"
                       size="sm"
-                      href={mailtoHref}
+                      href={whatsappHref}
+                      external
                     >
-                      <span>Open in Email</span>
+                      <MessageCircle className="w-4 h-4" />
+                      <span>Open WhatsApp Chat</span>
                       <ArrowUpRight className="w-4 h-4" />
                     </RoundedButton>
                     <RoundedButton
                       variant="pill"
                       theme="dark"
                       size="sm"
-                      href={whatsappHref}
-                      external
+                      href={mailtoHref}
                     >
-                      <span>Send via WhatsApp</span>
+                      <Mail className="w-4 h-4" />
+                      <span>Open Email Client</span>
                       <ArrowUpRight className="w-4 h-4" />
+                    </RoundedButton>
+                    <RoundedButton
+                      variant="pill"
+                      theme="dark"
+                      size="sm"
+                      onClick={handleCopy}
+                    >
+                      {copied ? (
+                        <Check className="w-4 h-4 text-[#24C958]" />
+                      ) : (
+                        <Copy className="w-4 h-4" />
+                      )}
+                      <span>{copied ? "Copied!" : "Copy Message"}</span>
                     </RoundedButton>
                   </div>
                 </motion.div>

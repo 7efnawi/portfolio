@@ -94,7 +94,7 @@ const AboutPage = () => {
                 src={safeAssetUrl(aboutImage)}
                 alt={portfolioData.name}
                 loading="eager"
-                className="w-full h-full object-cover object-top will-change-transform"
+                className="w-full h-full object-cover object-[center_28%] will-change-transform"
               />
             </div>
           </div>
@@ -212,6 +212,29 @@ const AboutPage = () => {
               ))}
             </div>
           </section>
+
+          {/* Languages */}
+          {portfolioData.editorial.languages &&
+            portfolioData.editorial.languages.length > 0 && (
+              <section className="mb-[clamp(4.5rem,10vh,7.5rem)]">
+                <p className="micro-label text-[#1C1D20] mb-6">Languages</p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 border-y border-[var(--color-border)] py-8">
+                  {portfolioData.editorial.languages.map((item) => (
+                    <div
+                      key={item.language}
+                      className="flex items-baseline justify-between gap-4"
+                    >
+                      <span className="text-xl font-normal tracking-[-0.015em]">
+                        {item.language}
+                      </span>
+                      <span className="text-sm text-[#1C1D20]/60">
+                        {item.level}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
 
           {/* Technical Toolkit */}
           <section className="mb-[clamp(4.5rem,10vh,7.5rem)]">

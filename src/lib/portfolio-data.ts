@@ -11,6 +11,11 @@ export interface ServiceItem {
   description: string;
 }
 
+export interface LanguageItem {
+  language: string;
+  level: string;
+}
+
 export interface EditorialData {
   brandCreditPrefix: string;
   brandFirstName: string;
@@ -19,6 +24,7 @@ export interface EditorialData {
   locationLine2: string;
   roleLine1: string;
   roleLine2: string;
+  heroCutoutImage: string;
   introHeadline: string;
   introSubtext: string;
   workHeadline: string;
@@ -32,6 +38,7 @@ export interface EditorialData {
   timezone: string;
   timezoneLabel: string;
   services: ServiceItem[];
+  languages?: LanguageItem[];
 }
 
 export interface HardSkill {

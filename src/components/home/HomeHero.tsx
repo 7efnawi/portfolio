@@ -62,31 +62,32 @@ export const HomeHero = () => {
       ref={heroRef}
       className="relative w-full min-h-[100svh] lg:min-h-[108vh] bg-[#999D9E] text-white overflow-hidden flex flex-col justify-end"
     >
-      {/* Centered Editorial Portrait blended into #999D9E canvas */}
+      {/* Centered Studio Cutout Portrait seamlessly matched to #999D9E */}
       <motion.div
         style={{ y: portraitY }}
         className="pointer-events-none absolute inset-0 flex items-end justify-center z-0"
       >
-        <div className="relative h-[88%] sm:h-[94%] md:h-[98%] aspect-[3/4] max-w-[100vw]">
+        <div className="relative h-[90%] sm:h-[96%] md:h-[100%] aspect-[3/4] max-w-[100vw]">
           <img
-            src={safeAssetUrl(portfolioData.hero.image)}
+            src={safeAssetUrl(
+              portfolioData.editorial.heroCutoutImage || portfolioData.hero.image
+            )}
             alt={fullName}
             loading="eager"
-            className="w-full h-full object-cover object-top"
+            className="w-full h-full object-contain object-bottom"
             style={{
-              filter: "saturate(0.72) contrast(1.03) brightness(0.95)",
               maskImage:
-                "linear-gradient(to right, transparent 0%, black 16%, black 84%, transparent 100%)",
+                "linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%)",
               WebkitMaskImage:
-                "linear-gradient(to right, transparent 0%, black 16%, black 84%, transparent 100%)",
+                "linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%)",
             }}
           />
-          {/* Subtle top/bottom fade into hero background for readability */}
+          {/* Subtle bottom fade for crisp white marquee legibility */}
           <div
-            className="absolute inset-0"
+            className="absolute inset-x-0 bottom-0 h-[28%]"
             style={{
               background:
-                "linear-gradient(to bottom, rgba(153,157,158,0.45) 0%, rgba(153,157,158,0) 18%, rgba(153,157,158,0) 62%, rgba(153,157,158,0.58) 100%)",
+                "linear-gradient(to top, rgba(153,157,158,0.42) 0%, rgba(153,157,158,0) 100%)",
             }}
           />
         </div>

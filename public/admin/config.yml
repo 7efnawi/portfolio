@@ -42,6 +42,7 @@ collections:
               - { label: "Location Line 2", name: "locationLine2", widget: "string" }
               - { label: "Role Line 1", name: "roleLine1", widget: "string" }
               - { label: "Role Line 2", name: "roleLine2", widget: "string" }
+              - { label: "Hero Cutout Image", name: "heroCutoutImage", widget: "image" }
               - { label: "Intro Headline", name: "introHeadline", widget: "text" }
               - { label: "Intro Subtext", name: "introSubtext", widget: "text" }
               - { label: "Work Headline", name: "workHeadline", widget: "string" }
