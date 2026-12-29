@@ -120,62 +120,18 @@ const ContactPage = () => {
     };
 
     try {
-      // 1. Try our Vercel Edge endpoint (uses Resend automatically if RESEND_API_KEY is configured)
       const apiRes = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
 
-      if (apiRes.ok) {
-        setStatus("sent");
-        toast({
-          title: "Email sent directly to Yousef!",
-          description: "Thanks for reaching out — I'll reply to you shortly.",
-        });
-        return;
-      }
-
-      // If API endpoint isn't configured (501) or running under vite dev (404), fall back silently to FormSubmit.co
-      if (apiRes.status !== 501 && apiRes.status !== 404) {
-        throw new Error("Primary email endpoint returned an error.");
-      }
-    } catch {
-      // Network/local dev error — proceed smoothly to FormSubmit.co fallback
-    }
-
-    try {
-      // 2. Zero-config silent background email via FormSubmit.co
-      const fsRes = await fetch(
-        `https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify({
-            name: payload.name,
-            email: payload.email,
-            organization: payload.organization || "N/A",
-            services: payload.services || "General Inquiry",
-            message: payload.message,
-            _subject: `Portfolio Inquiry from ${payload.name}${
-              payload.organization ? ` (${payload.organization})` : ""
-            }`,
-            _replyto: payload.email,
-            _template: "table",
-            _captcha: "false",
-          }),
-        }
-      );
-
-      const fsData = (await fsRes.json().catch(() => ({}))) as {
-        success?: string | boolean;
-        message?: string;
+      const apiData = (await apiRes.json().catch(() => ({}))) as {
+        ok?: boolean;
+        error?: string;
       };
 
-      if (fsRes.ok && (fsData.success === true || fsData.success === "true")) {
+      if (apiRes.ok && apiData.ok) {
         setStatus("sent");
         toast({
           title: "Email sent directly to Yousef!",
@@ -184,14 +140,17 @@ const ContactPage = () => {
         return;
       }
 
-      throw new Error(fsData.message || "Email service unavailable.");
-    } catch (err) {
-      setStatus("error");
-      setErrorMessage(
-        err instanceof Error
-          ? err.message
-          : "Could not deliver email automatically right now."
+      throw new Error(
+        apiData.error || "Could not deliver email automatically right now."
       );
+    } catch (err) {
+      const rawMessage =
+        err instanceof Error && err.message && err.message !== "Failed to fetch"
+          ? err.message.trim()
+          : "Could not reach the email server right now.";
+      const cleanMessage = rawMessage.replace(/\.?$/, ".");
+      setStatus("error");
+      setErrorMessage(cleanMessage);
       toast({
         title: "Automatic email couldn't complete",
         description:
@@ -571,7 +530,7 @@ const ContactPage = () => {
                         Couldn&apos;t send email automatically
                       </p>
                       <p className="text-sm text-white/75 mt-1">
-                        {errorMessage} You can send your exact message below in one click:
+                        {errorMessage.replace(/\.?$/, ".")} You can send your exact message below in one click:
                       </p>
                     </div>
                   </div>

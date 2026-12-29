@@ -111,7 +111,13 @@ export default async function handler(req: Request): Promise<Response> {
     });
 
     if (!res.ok) {
-      return jsonResponse({ ok: false, error: "Upstream email provider failed" }, 502);
+      const errData = (await res.json().catch(() => ({}))) as {
+        message?: string;
+      };
+      return jsonResponse(
+        { ok: false, error: errData.message || "Upstream email provider failed" },
+        502
+      );
     }
 
     return jsonResponse({ ok: true, provider: "resend" }, 200);
